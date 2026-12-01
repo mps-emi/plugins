@@ -1,0 +1,9 @@
+{
+  "name": "mps-payments-wix-dev",
+  "private": true,
+  "description": "Not shipped: makes Node read the plugin's files as ES modules, as Wix does, for the tests and dev checks.",
+  "type": "module",
+  "scripts": {
+    "test": "node --import ./tests/register.mjs --test tests/*.test.mjs"
+  }
+}

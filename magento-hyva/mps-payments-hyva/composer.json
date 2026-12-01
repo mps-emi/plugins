@@ -1,0 +1,19 @@
+{
+  "name": "mobilepaymentsolutions/module-payments-hyva",
+  "description": "MPS Payments in Hyvä Checkout: the MPS-hosted checkout for shops whose checkout is Hyvä Checkout.",
+  "type": "magento2-module",
+  "version": "1.0.0",
+  "license": "OSL-3.0",
+  "authors": [{ "name": "Mobile Payment Solutions", "homepage": "https://www.mps-emi.com" }],
+  "require": {
+    "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+    "magento/framework": "^103.0.7",
+    "magento/module-quote": "^101.2.7",
+    "mobilepaymentsolutions/module-payments": "^1.0",
+    "hyva-themes/magento2-hyva-checkout": "^1.1.13||^3.0"
+  },
+  "autoload": {
+    "files": ["registration.php"],
+    "psr-4": { "Mps\\PaymentsHyva\\": "" }
+  }
+}

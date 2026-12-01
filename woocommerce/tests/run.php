@@ -442,6 +442,22 @@ $wp_options = array();
 Mps_Payments_Gateway::forget_client_credentials();
 check( 'upgrade: a shop that never saved the settings gets none', ! isset( $wp_options['woocommerce_mps_payments_settings'] ) );
 
+// The upgrade to 1.0.1: the old default title becomes "Powered by MPS"; a title the merchant chose is kept.
+$wp_options = array( 'woocommerce_mps_payments_settings' => array( 'enabled' => 'yes', 'title' => 'MPS', 'api_key' => $api_key ) );
+Mps_Payments_Gateway::rename_default_title();
+check( 'upgrade: the old default title MPS becomes Powered by MPS, the rest kept', array( 'enabled' => 'yes', 'title' => 'Powered by MPS', 'api_key' => $api_key ) === $wp_options['woocommerce_mps_payments_settings'] );
+$wp_options = array( 'woocommerce_mps_payments_settings' => array( 'title' => 'Pay by card' ) );
+Mps_Payments_Gateway::rename_default_title();
+check( 'upgrade: a title the merchant chose is kept', 'Pay by card' === $wp_options['woocommerce_mps_payments_settings']['title'] );
+$wp_options = array( 'woocommerce_mps_payments_settings' => array( 'enabled' => 'no' ) );
+Mps_Payments_Gateway::rename_default_title();
+check( 'upgrade: settings without a title are left alone (the default applies)', array( 'enabled' => 'no' ) === $wp_options['woocommerce_mps_payments_settings'] );
+$wp_options = array();
+Mps_Payments_Gateway::rename_default_title();
+check( 'upgrade: a shop that never saved the settings gets none', ! isset( $wp_options['woocommerce_mps_payments_settings'] ) );
+check( 'the default title is Powered by MPS', 'Powered by MPS' === ( new Mps_Payments_Gateway() )->form_fields['title']['default'] );
+check( 'the name in the payment methods list is Powered by MPS', 'Powered by MPS' === ( new Mps_Payments_Gateway() )->method_title );
+
 // Creating a payment: one Idempotency-Key per checkout attempt, kept on the order before MPS is called.
 $requests = array();
 $answers  = array( array( 201, '{"data":{"paymentReference":"p1","checkoutUrl":"https://pay.example/secret-link"}}' ) );

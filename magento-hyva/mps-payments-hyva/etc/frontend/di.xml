@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Hyvä Checkout places the order for mps_payments through this service; the item name is the method code. -->
+    <type name="Hyva\Checkout\Model\Magewire\Payment\PlaceOrderServiceProvider">
+        <arguments>
+            <argument name="placeOrderServiceList" xsi:type="array">
+                <item name="mps_payments" xsi:type="object">Mps\PaymentsHyva\Model\PlaceOrderService</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:          MPS Payments for WooCommerce
- * Plugin URI:           https://www.mps-emi.com
+ * Plugin Name:          Powered by MPS
+ * Plugin URI:           https://docs.mps-emi.com/woocommerce
  * Description:          Take payments in your WooCommerce shop on the MPS-hosted checkout page.
- * Version:              1.0.0
+ * Version:              1.0.1
  * Requires at least:    6.4
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -23,7 +23,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MPS_PAYMENTS_VERSION', '1.0.0' );
+define( 'MPS_PAYMENTS_VERSION', '1.0.1' );
 define( 'MPS_PAYMENTS_FILE', __FILE__ );
 define( 'MPS_PAYMENTS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MPS_PAYMENTS_URL', plugin_dir_url( __FILE__ ) );
@@ -70,6 +70,7 @@ add_action(
 
 		// An update replaces the files without activating anything, so the upgrade runs here; once done it only reads the settings.
 		Mps_Payments_Gateway::forget_client_credentials();
+		Mps_Payments_Gateway::rename_default_title();
 
 		// A shop that connected with a client ID and secret has no API key now: say so on every admin screen until one is pasted.
 		add_action(

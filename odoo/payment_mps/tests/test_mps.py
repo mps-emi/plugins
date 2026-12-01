@@ -467,6 +467,54 @@ class TestMigration(MpsCommon):
 
 
 @tagged("post_install", "-at_install")
+class TestRenameMigration(MpsCommon):
+    """migrations/20.0.2.0.2: the provider and method are called "Powered by MPS". Their records are installed
+    once (noupdate), so a database installed before keeps the old name "MPS" until the migration replaces it,
+    language by language, and only where it is still that default."""
+
+    def _migrate(self):
+        path = file_path("payment_mps/migrations/20.0.2.0.2/post-migrate.py")
+        spec = importlib.util.spec_from_file_location("payment_mps_post_migrate_20_0_2_0_2", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.env.flush_all()
+        module.migrate(self.env.cr, "20.0.2.0.1")
+        self.env.invalidate_all()
+
+    def _names(self, record):
+        self.env.cr.execute(f"SELECT name FROM {record._table} WHERE id = %s", (record.id,))
+        return self.env.cr.fetchone()[0]
+
+    def _set_names(self, record, names):
+        self.env.flush_all()
+        self.env.cr.execute(f"UPDATE {record._table} SET name = %s WHERE id = %s", (json.dumps(names), record.id))
+        self.env.invalidate_all()
+
+    def test_a_new_install_is_called_powered_by_mps(self):
+        self.assertEqual(self.env.ref("payment_mps.payment_provider_mps").name, "Powered by MPS")
+        self.assertEqual(self.env.ref("payment_mps.payment_method_mps").name, "Powered by MPS")
+
+    def test_the_old_default_name_is_replaced_in_every_language(self):
+        for record in (self.env.ref("payment_mps.payment_provider_mps"), self.env.ref("payment_mps.payment_method_mps")):
+            self._set_names(record, {"en_US": "MPS", "nl_NL": "MPS", "fr_FR": "MPS"})
+        self._migrate()
+        for record in (self.env.ref("payment_mps.payment_provider_mps"), self.env.ref("payment_mps.payment_method_mps")):
+            self.assertEqual(self._names(record), {"en_US": "Powered by MPS", "nl_NL": "Powered by MPS", "fr_FR": "Powered by MPS"})
+
+    def test_a_name_the_merchant_chose_is_kept(self):
+        provider = self.env.ref("payment_mps.payment_provider_mps")
+        self._set_names(provider, {"en_US": "Card or bank app", "nl_NL": "MPS"})
+        self._migrate()
+        self.assertEqual(self._names(provider), {"en_US": "Card or bank app", "nl_NL": "Powered by MPS"})
+
+    def test_another_provider_called_mps_is_left_alone(self):
+        other = self.env["payment.provider"].create({"name": "MPS", "code": "none"})
+        self._set_names(other, {"en_US": "MPS"})
+        self._migrate()
+        self.assertEqual(self._names(other), {"en_US": "MPS"})
+
+
+@tagged("post_install", "-at_install")
 class TestScheduledChecks(MpsCommon):
     def _aged(self, tx, minutes):
         self.env.cr.execute(

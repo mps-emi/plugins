@@ -1,0 +1,6 @@
+# What the module writes in an order's activity (Commerce Log, when it is enabled): a payment opened, paid,
+# partly approved, failed or abandoned, and a refund accepted. The message is translated when it is written.
+commerce_mps_note:
+  category: commerce_order
+  label: 'MPS'
+  template: '<p>{{ message }}</p>'

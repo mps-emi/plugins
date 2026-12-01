@@ -13,7 +13,7 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
+/*
  * Checks X-Mps-Signature: HMAC-SHA256 over "{timestamp}.{raw body}", hex, prefixed v1=. During a secret
  * rotation the header carries two comma-separated signatures; either one matching is valid.
  */
@@ -24,24 +24,24 @@ if (!defined('_PS_VERSION_')) {
 class MpsPaymentsSignature
 {
     /** How old, in seconds, a notification may be. */
-    const TOLERANCE = 300;
+    public const TOLERANCE = 300;
 
     /** What the webhook does with a notification: see verdict(). */
-    const IGNORE = 'ignore';
-    const REFUSE = 'refuse';
-    const READ = 'read';
+    public const IGNORE = 'ignore';
+    public const REFUSE = 'refuse';
+    public const READ = 'read';
 
     /**
      * MPS sends no notifications for a key without a signing secret, so without one configured nothing that
      * arrives is from MPS: it is ignored, and the return and the scheduled checks settle the cart.
      *
-     * @param string $secret    The signing secret configured in the module, empty when none is.
-     * @param string $body      The raw request body, exactly as received.
-     * @param string $timestamp X-Mps-Timestamp, Unix seconds.
-     * @param string $header    X-Mps-Signature.
-     * @param int    $now       The current Unix time.
+     * @param string $secret the signing secret configured in the module, empty when none is
+     * @param string $body the raw request body, exactly as received
+     * @param string $timestamp X-Mps-Timestamp, Unix seconds
+     * @param string $header X-Mps-Signature
+     * @param int $now the current Unix time
      *
-     * @return string IGNORE (answer 200, read nothing), REFUSE (answer 401) or READ (read the payment).
+     * @return string IGNORE (answer 200, read nothing), REFUSE (answer 401) or READ (read the payment)
      */
     public static function verdict($secret, $body, $timestamp, $header, $now)
     {
@@ -53,11 +53,11 @@ class MpsPaymentsSignature
     }
 
     /**
-     * @param string $secret    The signing secret.
-     * @param string $body      The raw request body, exactly as received.
-     * @param string $timestamp X-Mps-Timestamp, Unix seconds.
-     * @param string $header    X-Mps-Signature.
-     * @param int    $now       The current Unix time.
+     * @param string $secret the signing secret
+     * @param string $body the raw request body, exactly as received
+     * @param string $timestamp X-Mps-Timestamp, Unix seconds
+     * @param string $header X-Mps-Signature
+     * @param int $now the current Unix time
      *
      * @return bool
      */

@@ -1,4 +1,9 @@
-*** MPS Payments for WooCommerce Changelog ***
+*** Powered by MPS Changelog ***
+
+2026-11-25 - version 1.0.1
+* The payment method is called "Powered by MPS": at checkout, in WooCommerce › Settings › Payments and on the refund button. A shop that kept the old default title "MPS" gets the new name on update; a title you chose yourself is kept.
+* Documented when the plugin connects to MPS, what it sends and which terms apply.
+* Added WooCommerce settings, checkout and order screenshots for WordPress.org.
 
 2026-10-31 - version 1.0.0
 * Breaking for a shop without an API key: the plugin connects with the API key only. The client ID and secret of a shop set up before MPS issued API keys no longer connect, and the update deletes them, and the tokens bought with them, from the shop. Such a shop is not offered at checkout until an API key is pasted; the admin screens say so. Get the API key and the webhook signing secret from the MPS platform (Online › Get started).

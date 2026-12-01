@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!-- NOT Hyvä Checkout: the stand-in of tests/hyva-checkout-stub (see its composer.json). -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Hyva_Checkout">
+        <sequence>
+            <module name="Magento_Quote"/>
+        </sequence>
+    </module>
+</config>

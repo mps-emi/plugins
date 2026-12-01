@@ -26,7 +26,7 @@ class MissingApiKey implements MessageInterface
      */
     public static function text(): Phrase
     {
-        return __('MPS Payments is enabled but has no API key, so it is not offered at checkout. MPS no longer accepts a client ID and secret. Paste an API key and its webhook signing secret from the MPS platform (Online › Get started) under Stores › Configuration › Sales › Payment Methods › MPS Payments.');
+        return __('MPS Payments is enabled but has no API key, so it is not offered at checkout. MPS no longer accepts a client ID and secret. Paste an API key and its webhook signing secret from the MPS platform (Online › Get started) under Stores › Configuration › Sales › Payment Methods › Powered by MPS.');
     }
 
     public function getIdentity()

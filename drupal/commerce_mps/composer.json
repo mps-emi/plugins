@@ -1,0 +1,13 @@
+{
+  "name": "mobilepaymentsolutions/commerce_mps",
+  "description": "MPS payments for Drupal Commerce: the shopper pays on the MPS-hosted checkout, and the order is settled from the payment as MPS reports it.",
+  "type": "drupal-module",
+  "version": "1.0.1",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://docs.mps-emi.com/drupal",
+  "require": {
+    "php": ">=8.1",
+    "drupal/core": "^10.3 || ^11",
+    "drupal/commerce": "^3"
+  }
+}

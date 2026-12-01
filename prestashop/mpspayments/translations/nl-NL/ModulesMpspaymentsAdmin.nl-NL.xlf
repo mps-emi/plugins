@@ -2,9 +2,9 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file original="mpspayments" source-language="en-US" target-language="nl-NL" datatype="plaintext">
     <body>
-      <trans-unit id="5eb6030119b2d7fef362b396e0de88b4">
-        <source>MPS Payments</source>
-        <target>MPS Payments</target>
+      <trans-unit id="17177bf50d9953a140d7117dabb1b2a3">
+        <source>Powered by MPS</source>
+        <target>Powered by MPS</target>
       </trans-unit>
       <trans-unit id="5b91184bf32c02d1eb85e09b44e093ac">
         <source>Take payments in your PrestaShop shop on the MPS-hosted checkout page.</source>
@@ -46,9 +46,9 @@
         <source>The gateway URL must be an absolute address starting with https://. The previous one was kept.</source>
         <target>De gateway-URL moet een volledig adres zijn dat met https:// begint. Het vorige adres werd behouden.</target>
       </trans-unit>
-      <trans-unit id="06eca4f53ba6a00bc5d55413a644697b">
-        <source>MPS Payments needs the PHP curl extension. Ask your host to enable it, then install the module again.</source>
-        <target>MPS Payments heeft de PHP-extensie curl nodig. Vraag uw hostingprovider die in te schakelen en installeer de module daarna opnieuw.</target>
+      <trans-unit id="778f172bf5baea4e0a1dedccbbc584b8">
+        <source>Powered by MPS needs the PHP curl extension. Ask your host to enable it, then install the module again.</source>
+        <target>Powered by MPS heeft de PHP-extensie curl nodig. Vraag uw hostingprovider die in te schakelen en installeer de module daarna opnieuw.</target>
       </trans-unit>
       <trans-unit id="656a6828d7ef1bb791e42087c4b5ee6e">
         <source>API key</source>

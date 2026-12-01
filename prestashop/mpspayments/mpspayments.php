@@ -13,49 +13,39 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
- * MPS Payments for PrestaShop: a payment option that sends the shopper to the MPS-hosted checkout.
- *
- * The order is created only once MPS says the cart was paid (MpsPaymentsSettlement), so an unpaid
- * attempt leaves no order, no confirmation e-mail and no reserved stock behind — the cart simply stays.
- */
+
+use PrestaShop\PrestaShop\Core\Payment\PaymentOption;
+
 if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-require_once __DIR__ . '/classes/MpsPaymentsSignature.php';
-require_once __DIR__ . '/classes/MpsPaymentsCallbackUrl.php';
-require_once __DIR__ . '/classes/MpsPaymentsOutcome.php';
-require_once __DIR__ . '/classes/MpsPaymentsApi.php';
-require_once __DIR__ . '/classes/MpsPaymentsRepository.php';
-require_once __DIR__ . '/classes/MpsPaymentsSettlement.php';
-require_once __DIR__ . '/classes/MpsPaymentsGatewayUrl.php';
-require_once __DIR__ . '/classes/MpsPaymentsOrderCheck.php';
-require_once __DIR__ . '/classes/MpsPaymentsRefund.php';
-require_once __DIR__ . '/classes/MpsPaymentsRefunder.php';
-
-use PrestaShop\PrestaShop\Core\Payment\PaymentOption;
-
+/**
+ * Powered by MPS for PrestaShop: a payment option that sends the shopper to the MPS-hosted checkout.
+ *
+ * The order is created only once MPS says the cart was paid (MpsPaymentsSettlement), so an unpaid
+ * attempt leaves no order, no confirmation e-mail and no reserved stock behind — the cart simply stays.
+ */
 class MpsPayments extends PaymentModule
 {
-    const DEFAULT_GATEWAY_URL = 'https://gateway.mps-emi.com';
+    public const DEFAULT_GATEWAY_URL = 'https://gateway.mps-emi.com';
 
     /** Settings, per shop. The API key and the webhook secret are never shown again once saved. */
-    const API_KEY = 'MPS_PAYMENTS_API_KEY';
-    const WEBHOOK_SECRET = 'MPS_PAYMENTS_WEBHOOK_SECRET';
-    const GATEWAY_URL = 'MPS_PAYMENTS_GATEWAY_URL';
-    const DEBUG = 'MPS_PAYMENTS_DEBUG';
-    const TITLE = 'MPS_PAYMENTS_TITLE';
-    const DESCRIPTION = 'MPS_PAYMENTS_DESCRIPTION';
+    public const API_KEY = 'MPS_PAYMENTS_API_KEY';
+    public const WEBHOOK_SECRET = 'MPS_PAYMENTS_WEBHOOK_SECRET';
+    public const GATEWAY_URL = 'MPS_PAYMENTS_GATEWAY_URL';
+    public const DEBUG = 'MPS_PAYMENTS_DEBUG';
+    public const TITLE = 'MPS_PAYMENTS_TITLE';
+    public const DESCRIPTION = 'MPS_PAYMENTS_DESCRIPTION';
 
     /** The secret in the scheduled-check URL, generated on install. */
-    const CRON_TOKEN = 'MPS_PAYMENTS_CRON_TOKEN';
+    public const CRON_TOKEN = 'MPS_PAYMENTS_CRON_TOKEN';
 
     public function __construct()
     {
         $this->name = 'mpspayments';
         $this->tab = 'payments_gateways';
-        $this->version = '1.0.0';
+        $this->version = '1.0.2';
         $this->author = 'Mobile Payment Solutions';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '8.0.0', 'max' => '9.99.99'];
@@ -65,7 +55,7 @@ class MpsPayments extends PaymentModule
 
         parent::__construct();
 
-        $this->displayName = $this->trans('MPS Payments', [], 'Modules.Mpspayments.Admin');
+        $this->displayName = $this->trans('Powered by MPS', [], 'Modules.Mpspayments.Admin');
         $this->description = $this->trans('Take payments in your PrestaShop shop on the MPS-hosted checkout page.', [], 'Modules.Mpspayments.Admin');
 
         // Module Manager shows it on the module: a shop upgraded from a client ID and secret has no key.
@@ -83,7 +73,7 @@ class MpsPayments extends PaymentModule
     {
         // MpsPaymentsApi talks to MPS with curl.
         if (!extension_loaded('curl')) {
-            $this->_errors[] = $this->trans('MPS Payments needs the PHP curl extension. Ask your host to enable it, then install the module again.', [], 'Modules.Mpspayments.Admin');
+            $this->_errors[] = $this->trans('Powered by MPS needs the PHP curl extension. Ask your host to enable it, then install the module again.', [], 'Modules.Mpspayments.Admin');
 
             return false;
         }
@@ -252,7 +242,7 @@ class MpsPayments extends PaymentModule
     }
 
     /**
-     * @return string A confirmation or an error to show above the form, or nothing without an API key.
+     * @return string a confirmation or an error to show above the form, or nothing without an API key
      */
     private function verifyCredentials()
     {
@@ -401,14 +391,14 @@ class MpsPayments extends PaymentModule
     /**
      * Writes to Advanced Parameters › Logs while Debug log is on.
      *
-     * @param string   $message
-     * @param int      $severity 1 for a call that worked, 2 for a refusal, 3 for no answer.
+     * @param string $message
+     * @param int $severity 1 for a call that worked, 2 for a refusal, 3 for no answer
      * @param int|null $idShop
      */
     public function log($message, $severity, $idShop)
     {
         if (Configuration::get(self::DEBUG, null, null, $idShop)) {
-            PrestaShopLogger::addLog('MPS Payments: ' . $message, (int) $severity, null, 'MpsPayments', 0, true);
+            PrestaShopLogger::addLog('Powered by MPS: ' . $message, (int) $severity, null, 'MpsPayments', 0, true);
         }
     }
 
@@ -417,7 +407,7 @@ class MpsPayments extends PaymentModule
      */
     public function gatewayUrl($idShop)
     {
-        $url = $this->gatewayUrlIsFixed() ? _PS_MPS_PAYMENTS_GATEWAY_URL_ : (string) Configuration::get(self::GATEWAY_URL, null, null, $idShop);
+        $url = $this->gatewayUrlIsFixed() ? (string) constant('_PS_MPS_PAYMENTS_GATEWAY_URL_') : (string) Configuration::get(self::GATEWAY_URL, null, null, $idShop);
 
         return '' === trim($url) ? self::DEFAULT_GATEWAY_URL : rtrim(trim($url), '/');
     }
@@ -462,7 +452,7 @@ class MpsPayments extends PaymentModule
 
     private function defaultTitle()
     {
-        return $this->trans('Pay with MPS', [], 'Modules.Mpspayments.Shop');
+        return $this->trans('Powered by MPS', [], 'Modules.Mpspayments.Shop');
     }
 
     private function paymentDescription($idShop)
@@ -474,8 +464,31 @@ class MpsPayments extends PaymentModule
             : $description;
     }
 
+    /**
+     * The shop's context, for the classes that act for this module outside a controller (webhook, cron).
+     *
+     * @return Context
+     */
+    public function context()
+    {
+        return $this->context;
+    }
+
     private function gatewayUrlIsFixed()
     {
         return defined('_PS_MPS_PAYMENTS_GATEWAY_URL_');
     }
 }
+
+// Below the class, not above it: the Addons validator then misses the PaymentOption import ("Mandatory use of
+// PaymentOption not found"). They still run before any method does, when PrestaShop includes this file.
+require_once __DIR__ . '/classes/MpsPaymentsSignature.php';
+require_once __DIR__ . '/classes/MpsPaymentsCallbackUrl.php';
+require_once __DIR__ . '/classes/MpsPaymentsOutcome.php';
+require_once __DIR__ . '/classes/MpsPaymentsApi.php';
+require_once __DIR__ . '/classes/MpsPaymentsRepository.php';
+require_once __DIR__ . '/classes/MpsPaymentsSettlement.php';
+require_once __DIR__ . '/classes/MpsPaymentsGatewayUrl.php';
+require_once __DIR__ . '/classes/MpsPaymentsOrderCheck.php';
+require_once __DIR__ . '/classes/MpsPaymentsRefund.php';
+require_once __DIR__ . '/classes/MpsPaymentsRefunder.php';

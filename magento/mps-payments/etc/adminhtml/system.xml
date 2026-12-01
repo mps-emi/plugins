@@ -3,7 +3,7 @@
     <system>
         <section id="payment">
             <group id="mps_payments" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
-                <label>MPS Payments</label>
+                <label>Powered by MPS</label>
                 <comment>Payments on the checkout page MPS hosts. Card details never reach your shop. This payment method sends the order amount, order number and your shop's return addresses to MPS (Mobile Payment Solutions) to open each payment.</comment>
                 <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
                     <label>Enabled</label>

@@ -13,7 +13,7 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
+/*
  * The rules of refunding a credit slip in MPS, with no PrestaShop dependency: how much, with which
  * idempotency key, and what MPS's answer means (POST /api/payments/{paymentReference}/refunds, see the
  * public refunds docs).
@@ -25,26 +25,26 @@ if (!defined('_PS_VERSION_')) {
 class MpsPaymentsRefund
 {
     /** Accepted, not sent yet: every refund, live or test, is held 4 hours (cancelableUntil), then sent. */
-    const PENDING = 'pending';
+    public const PENDING = 'pending';
     /** Paid back (a test key's refund too, once its hold has passed). */
-    const REFUNDED = 'refunded';
+    public const REFUNDED = 'refunded';
     /** MPS refused it (failed), or it was canceled: nothing was paid back. */
-    const FAILED = 'failed';
+    public const FAILED = 'failed';
     /** 400: MPS named what was wrong, usually the amount (more than is left). */
-    const INVALID = 'invalid';
+    public const INVALID = 'invalid';
     /** 401/403: the key may not refund — a live key holds payments:refund only once MPS granted it. */
-    const NOT_PERMITTED = 'not_permitted';
+    public const NOT_PERMITTED = 'not_permitted';
     /** 404: MPS knows no such payment for this key (a test key and a live payment, or the reverse). */
-    const NOT_FOUND = 'not_found';
+    public const NOT_FOUND = 'not_found';
     /** 409: the payment is not executed yet, or the same refund is still running. */
-    const NOT_YET = 'not_yet';
+    public const NOT_YET = 'not_yet';
     /** Anything else: it may or may not have been refunded. */
-    const UNKNOWN = 'unknown';
+    public const UNKNOWN = 'unknown';
 
-    const REASON = 'requested_by_customer';
+    public const REASON = 'requested_by_customer';
 
     /** MPS takes an Idempotency-Key of at most 255 characters. */
-    const MAX_KEY_LENGTH = 255;
+    public const MAX_KEY_LENGTH = 255;
 
     /**
      * The request body: the amount in integer cents and the reason. The payment is in the path.
@@ -61,7 +61,7 @@ class MpsPaymentsRefund
     /**
      * One key per credit slip and payment: a resent request answers the first refund, never a second one.
      *
-     * @param int    $idOrderSlip
+     * @param int $idOrderSlip
      * @param string $paymentReference
      *
      * @return string
@@ -79,11 +79,11 @@ class MpsPaymentsRefund
      * (B2B groups), amount is tax excluded: its tax-included totals are paid back, but only when amount is
      * the plain products total; a chosen amount or a deducted voucher has no tax-included figure on the slip.
      *
-     * @param array $slip         The order_slip row (amount, shipping_cost_amount, total_products_tax_incl,
-     *                            total_products_tax_excl, total_shipping_tax_incl).
-     * @param bool  $taxIncluded  The order's customer group sees prices tax included.
+     * @param array $slip the order_slip row (amount, shipping_cost_amount, total_products_tax_incl,
+     *                    total_products_tax_excl, total_shipping_tax_incl)
+     * @param bool $taxIncluded the order's customer group sees prices tax included
      *
-     * @return int|null Cents, or null when the slip does not say how much money that is.
+     * @return int|null cents, or null when the slip does not say how much money that is
      */
     public static function amount(array $slip, $taxIncluded)
     {
@@ -101,11 +101,11 @@ class MpsPaymentsRefund
     /**
      * What MPS's answer means for the merchant.
      *
-     * @param int   $status  HTTP status.
-     * @param array $answer  The decoded response body.
+     * @param int $status HTTP status
+     * @param array $answer the decoded response body
      *
      * @return array outcome (one of the constants), refundId, amount (cents), cancelableUntil ("Y-m-d H:i UTC"
-     *               or null), detail (MPS's failure reason or error text, or null).
+     *               or null), detail (MPS's failure reason or error text, or null)
      */
     public static function outcome($status, array $answer)
     {

@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # domain -> [(english, dutch, french)]
 STRINGS = {
     "Modules.Mpspayments.Admin": [
-        ("MPS Payments", "MPS Payments", "MPS Payments"),
+        ("Powered by MPS", "Powered by MPS", "Powered by MPS"),
         ("Take payments in your PrestaShop shop on the MPS-hosted checkout page.",
          "Ontvang betalingen in uw PrestaShop-webshop op de betaalpagina van MPS.",
          "Encaissez les paiements de votre boutique PrestaShop sur la page de paiement hébergée par MPS."),
@@ -37,9 +37,9 @@ STRINGS = {
         ("The gateway URL must be an absolute address starting with https://. The previous one was kept.",
          "De gateway-URL moet een volledig adres zijn dat met https:// begint. Het vorige adres werd behouden.",
          "L'URL de la passerelle doit être une adresse complète commençant par https://. L'adresse précédente a été conservée."),
-        ("MPS Payments needs the PHP curl extension. Ask your host to enable it, then install the module again.",
-         "MPS Payments heeft de PHP-extensie curl nodig. Vraag uw hostingprovider die in te schakelen en installeer de module daarna opnieuw.",
-         "MPS Payments nécessite l'extension PHP curl. Demandez à votre hébergeur de l'activer, puis réinstallez le module."),
+        ("Powered by MPS needs the PHP curl extension. Ask your host to enable it, then install the module again.",
+         "Powered by MPS heeft de PHP-extensie curl nodig. Vraag uw hostingprovider die in te schakelen en installeer de module daarna opnieuw.",
+         "Powered by MPS nécessite l'extension PHP curl. Demandez à votre hébergeur de l'activer, puis réinstallez le module."),
         ("API key", "API-sleutel", "Clé API"),
         ("Paste the API key and the webhook signing secret from the MPS platform (Online › Get started). A test key, which starts with mps_test_, accepts only the MPS test cards: no card is charged and nothing is paid out.",
          "Plak de API-sleutel en het ondertekeningsgeheim voor webhooks uit het MPS-platform (Online › Aan de slag). Een testsleutel, die met mps_test_ begint, aanvaardt enkel de testkaarten van MPS: er wordt geen kaart gedebiteerd en niets uitbetaald.",
@@ -114,7 +114,7 @@ STRINGS = {
          "Aucun remboursement MPS pour cet avoir : son montant TTC n'y figure pas (prix affichés HT, avec un montant choisi ou un bon de réduction déduit). Remboursez le client dans MPS."),
     ],
     "Modules.Mpspayments.Shop": [
-        ("Pay with MPS", "Betalen met MPS", "Payer avec MPS"),
+        ("Powered by MPS", "Powered by MPS", "Powered by MPS"),
         ("Pay by card or with your banking app on the secure MPS payment page.",
          "Betaal met uw kaart of met uw bankapp op de beveiligde betaalpagina van MPS.",
          "Payez par carte ou avec votre application bancaire sur la page de paiement sécurisée de MPS."),

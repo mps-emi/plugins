@@ -13,7 +13,7 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
+/*
  * Reads a cart's MPS payment and acts on what MPS says — never on which URL the shopper came back on.
  *
  * Three things can tell this module to look again: the shopper returning, MPS's webhook, and the
@@ -39,11 +39,11 @@ class MpsPaymentsSettlement
     }
 
     /**
-     * @param string $paymentReference One of a cart's attempts.
-     * @param bool   $scheduled        A scheduled check: one that finds the payment still open is counted,
-     *                                 so the next waits for its own delay.
+     * @param string $paymentReference one of a cart's attempts
+     * @param bool $scheduled a scheduled check: one that finds the payment still open is counted,
+     *                        so the next waits for its own delay
      *
-     * @return string The outcome: paid, partial, failed, abandoned, or pending (also when MPS cannot be read).
+     * @return string the outcome: paid, partial, failed, abandoned, or pending (also when MPS cannot be read)
      */
     public function settle($paymentReference, $scheduled = false)
     {
@@ -103,7 +103,7 @@ class MpsPaymentsSettlement
 
         if ($idOrder) {
             // Another attempt for this cart was paid first: this one is money the shopper paid twice.
-            $this->note($idOrder, (int) $row['id_cart'], Context::getContext()->getTranslator()->trans(
+            $this->note($idOrder, (int) $row['id_cart'], $this->module->getTranslator()->trans(
                 'MPS payment %ref% for this cart was paid too, after the order was made. Refund it in MPS.',
                 ['%ref%' => $reference],
                 'Modules.Mpspayments.Admin'
@@ -129,7 +129,7 @@ class MpsPaymentsSettlement
     /**
      * Turns the cart into an order, as the shopper's own request would have.
      *
-     * @return int The order id, or 0 when MpsPaymentsOrderCheck refuses: then no order is made, and why is logged.
+     * @return int the order id, or 0 when MpsPaymentsOrderCheck refuses: then no order is made, and why is logged
      */
     private function makeOrder(array $row, $outcome, $approved)
     {
@@ -137,7 +137,7 @@ class MpsPaymentsSettlement
         $customer = new Customer((int) $cart->id_customer);
 
         // A webhook or a scheduled check runs without the shopper's context; validateOrder needs it.
-        $context = Context::getContext();
+        $context = $this->module->context();
         Shop::setContext(Shop::CONTEXT_SHOP, (int) $cart->id_shop);
         $context->shop = new Shop((int) $cart->id_shop);
         $context->cart = $cart;
@@ -152,7 +152,7 @@ class MpsPaymentsSettlement
         }
 
         $message = MpsPaymentsOutcome::PARTIAL === $outcome
-            ? Context::getContext()->getTranslator()->trans(
+            ? $this->module->getTranslator()->trans(
                 'MPS approved %approved% of %expected% (payment %ref%). Check before shipping.',
                 [
                     '%approved%' => sprintf('%.2f EUR', $approved / 100),
@@ -185,7 +185,7 @@ class MpsPaymentsSettlement
      */
     private function refuse(array $row, $reason)
     {
-        PrestaShopLogger::addLog(sprintf('MPS Payments: cart %d was paid (payment %s) but no order was made: %s', $row['id_cart'], $row['payment_reference'], $reason), 3, null, 'Cart', (int) $row['id_cart'], true);
+        PrestaShopLogger::addLog(sprintf('Powered by MPS: cart %d was paid (payment %s) but no order was made: %s', $row['id_cart'], $row['payment_reference'], $reason), 3, null, 'Cart', (int) $row['id_cart'], true);
 
         return 0;
     }

@@ -1,0 +1,22 @@
+<?php
+/**
+ * MPS selected in Hyvä Checkout: the description, and a notice while the shop runs on a test key. No card
+ * details are asked for here; Place Order sends the shopper to the MPS-hosted checkout.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+/** @var \Mps\PaymentsHyva\ViewModel\MethodNotice $notice */
+$notice = $block->getData('view_model');
+$instructions = $notice->instructions();
+?>
+<div class="mps-payments-method space-y-2" data-mps-payments-method>
+    <?php if ($instructions !== ''): ?>
+        <p><?= $escaper->escapeHtml($instructions) ?></p>
+    <?php endif ?>
+    <?php if ($notice->isTestKey()): ?>
+        <p class="message notice" data-mps-test-key>
+            <?= $escaper->escapeHtml(__('Test mode: only the MPS test cards are accepted and no card is charged.')) ?>
+        </p>
+    <?php endif ?>
+</div>

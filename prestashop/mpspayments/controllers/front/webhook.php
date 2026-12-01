@@ -13,7 +13,7 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
+/*
  * MPS's notification that a payment arrived. Answered 2xx whenever it was understood, including for a
  * payment this shop does not know, so MPS does not keep retrying something we will never act on. Without a
  * signing secret configured it is answered 200 and ignored: MPS signs everything it sends.

@@ -1,0 +1,31 @@
+<?php
+
+/**
+ * @file
+ * The scheduled checks, and where the module's translations are.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_cron().
+ *
+ * Reads the open MPS payments again at 10 min, 30 min, 1 h and 6 h after each was opened: what settles an order
+ * on a shop MPS cannot notify (localhost, a private network) when the shopper closes the tab.
+ */
+function commerce_mps_cron(): void {
+  \Drupal::service('commerce_mps.settlement')->runScheduledChecks();
+}
+
+/**
+ * Implements hook_locale_translation_projects_alter().
+ *
+ * The module is not on drupal.org, so its nl and fr translations are imported from its own translations/
+ * folder, wherever the module is installed.
+ */
+function commerce_mps_locale_translation_projects_alter(array &$projects): void {
+  if (isset($projects['commerce_mps'])) {
+    $path = \Drupal::service('extension.list.module')->getPath('commerce_mps');
+    $projects['commerce_mps']['info']['interface translation server pattern'] = $path . '/translations/%language.po';
+  }
+}

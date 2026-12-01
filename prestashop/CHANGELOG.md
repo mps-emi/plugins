@@ -3,6 +3,26 @@
 `build.sh` refuses to build a version without an entry here. The version is `$this->version` in
 `mpspayments/mpspayments.php`.
 
+## 1.0.2
+
+- The module is published as **Powered by MPS**: the name in Module Manager, on the settings page and in the
+  install error. Its technical name stays `mpspayments`, so a shop on 1.0.0 upgrades in place and keeps its
+  settings, orders and refunds. The log lines start with `Powered by MPS:`.
+- Passes the PrestaShop Addons validator: an `.htaccess` stops the module folder being listed (only the
+  logo is served); the settlement and refund classes reach the shop context and translator through the
+  module instead of `Context::getContext()`; the optional `_PS_MPS_PAYMENTS_GATEWAY_URL_` is read with
+  `constant()`; and the code follows PrestaShop's coding standard (php-cs-fixer with
+  `prestashop/php-dev-tools`). The classes are required below the module class, since the validator does
+  not see the `PaymentOption` import with `require_once` lines between it and the class. No change in
+  behaviour.
+
+## 1.0.1
+
+- The payment method is called **Powered by MPS**, in every language: at checkout (the default title, was
+  "Pay with MPS"), in the admin's payment modules, and as the payment on new orders, invoices and order
+  e-mails (was "MPS Payments"). A title you typed yourself is kept; an empty title, the default, shows the new
+  name. Orders placed before keep the name they were placed with.
+
 ## 1.0.0
 
 - **First major release**, and the first released since 0.1.0: it also brings 0.2.0 – 0.3.1, which were never

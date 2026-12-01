@@ -24,6 +24,9 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 	/** The option WooCommerce keeps this payment method's settings in. */
 	const SETTINGS_OPTION = 'woocommerce_mps_payments_settings';
 
+	/** The default title before 1.0.1, which the upgrade replaces when the merchant left it as it was. */
+	const OLD_DEFAULT_TITLE = 'MPS';
+
 	/** Settings of versions before 1.0.0, which connected with a client ID and secret: removed on upgrade. */
 	const REMOVED_SETTINGS = array( 'client_id', 'client_secret' );
 
@@ -68,7 +71,7 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 	public function __construct() {
 		$this->id                 = self::ID;
 		$this->has_fields         = false;
-		$this->method_title       = __( 'MPS Payments', 'mps-payments' );
+		$this->method_title       = __( 'Powered by MPS', 'mps-payments' );
 		$this->method_description = __( 'Payments on the checkout page MPS hosts. Card details never reach your shop.', 'mps-payments' );
 		$this->supports           = array( 'products', 'refunds' );
 
@@ -96,14 +99,14 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 			'enabled'        => array(
 				'title'   => __( 'Enable', 'mps-payments' ),
 				'type'    => 'checkbox',
-				'label'   => __( 'Offer MPS Payments at checkout', 'mps-payments' ),
+				'label'   => __( 'Offer Powered by MPS at checkout', 'mps-payments' ),
 				'default' => 'no',
 			),
 			'title'          => array(
 				'title'       => __( 'Title', 'mps-payments' ),
 				'type'        => 'text',
 				'description' => __( 'The name of this payment method at checkout.', 'mps-payments' ),
-				'default'     => __( 'MPS', 'mps-payments' ),
+				'default'     => __( 'Powered by MPS', 'mps-payments' ),
 				'desc_tip'    => true,
 			),
 			'description'    => array(
@@ -203,7 +206,7 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 			return '';
 		}
 
-		return __( 'MPS Payments is enabled but not offered at checkout: it has no API key. A client ID and secret no longer connect to MPS. Paste the API key and the webhook signing secret from the MPS platform (Online › Get started) under WooCommerce › Settings › Payments › MPS Payments.', 'mps-payments' );
+		return __( 'MPS Payments is enabled but not offered at checkout: it has no API key. A client ID and secret no longer connect to MPS. Paste the API key and the webhook signing secret from the MPS platform (Online › Get started) under WooCommerce › Settings › Payments › Powered by MPS.', 'mps-payments' );
 	}
 
 	/**
@@ -222,6 +225,20 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 		// The tokens were transients keyed by a hash of the client ID and secret; there is no other way to find them.
 		global $wpdb;
 		$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_mps\\_payments\\_token\\_%' OR option_name LIKE '\\_transient\\_timeout\\_mps\\_payments\\_token\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	}
+
+	/**
+	 * The upgrade to 1.0.1: the payment method is called "Powered by MPS". A title still equal to the old default
+	 * is replaced; a title the merchant chose is kept. Runs on every load and does nothing once it is done.
+	 */
+	public static function rename_default_title() {
+		$settings = get_option( self::SETTINGS_OPTION );
+		if ( ! is_array( $settings ) || ! isset( $settings['title'] ) || self::OLD_DEFAULT_TITLE !== $settings['title'] ) {
+			return;
+		}
+
+		$settings['title'] = 'Powered by MPS';
+		update_option( self::SETTINGS_OPTION, $settings );
 	}
 
 	/**
@@ -461,7 +478,7 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 				/* translators: %s: what MPS said was wrong, e.g. the amount is more than is left */
 				return sprintf( __( 'MPS refused the refund: %s', 'mps-payments' ), '' !== $said ? $said : $e->getMessage() );
 			case 401:
-				return __( 'MPS refused the API key. Check it under WooCommerce › Settings › Payments › MPS Payments.', 'mps-payments' );
+				return __( 'MPS refused the API key. Check it under WooCommerce › Settings › Payments › Powered by MPS.', 'mps-payments' );
 			case 403:
 				return __( 'This MPS key may not make refunds: it does not hold the payments:refund scope. A live key holds it only when MPS granted it to that key, so ask MPS to grant it. A test key always holds it.', 'mps-payments' );
 			case 404:

@@ -15,7 +15,7 @@ settles the transaction from the payment as the gateway reports it. It is the Od
 | `payment_mps/data/` | The provider and its payment method, and the cron for the scheduled reads. |
 | `payment_mps/i18n/` | `payment_mps.pot` and the nl/fr `.po` files; Odoo compiles them itself. |
 | `payment_mps/tests/` | Odoo tests: rules, state mapping, refunds, the API key, routes, scheduled reads, the 20.0.2.0.0 migration. |
-| `payment_mps/migrations/` | Odoo upgrade scripts, run when a merchant upgrades the module (`<version>/pre-migrate.py`). |
+| `payment_mps/migrations/` | Odoo upgrade scripts, run when a merchant upgrades the module (`<version>/pre-migrate.py`, `<version>/post-migrate.py`): 20.0.2.0.0 drops the client credentials, 20.0.2.0.2 renames the provider and method to Powered by MPS where they still say MPS. |
 | `test.sh` | Runs the tests in a throwaway Odoo + PostgreSQL pod. |
 | `i18n.sh` | Regenerates `payment_mps.pot` from the installed addon. |
 | `payment_mps/static/description/` | The Odoo Apps Store page (`index.html`), its banner and screenshots, the icon. |
@@ -154,7 +154,7 @@ fake gateway on 9300+slot (`./dev/check.sh [slot]`). How the listing is publishe
 ## Configuration Settings
 
 Merchant settings live on the provider record: Invoicing/Website › Configuration › Payment Providers ›
-MPS (model `payment.provider`, code `mps`).
+Powered by MPS (model `payment.provider`, code `mps`; called MPS before 20.0.2.0.2).
 
 | Setting | Source | Type | Required | Default | Description | Example |
 |---------|--------|------|----------|---------|-------------|---------|

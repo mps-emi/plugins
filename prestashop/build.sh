@@ -35,13 +35,15 @@ python3 "$here/tests/translations.py"
 for php in 7.2 8.5; do
   echo "== lint and tests on PHP $php"
   "$cli" run --rm -v "$here:/src:ro" -w /src "docker.io/library/php:$php-cli" sh -c \
-    'find mpspayments -name "*.php" -print0 | xargs -0 -n1 php -l >/dev/null && php tests/run.php | tail -1'
+    'find mpspayments -name "*.php" -print0 | xargs -0 -n1 php -l >/dev/null && { php tests/run.php > /tmp/out; rc=$?; tail -1 /tmp/out; exit $rc; }'
 done
 
 echo "== zip $version"
 rm -rf "$dist"
 mkdir -p "$dist"
 (cd "$here" && zip -qrX "$dist/mpspayments-$version.zip" mpspayments -x '*/.*' 'mpspayments/config.xml' 'mpspayments/config_*.xml')
+# The one dotfile that ships: it stops the module folder being listed (the Addons validator requires it).
+(cd "$here" && zip -qX "$dist/mpspayments-$version.zip" mpspayments/.htaccess)
 cp "$dist/mpspayments-$version.zip" "$dist/mpspayments.zip"
 
 echo "== done"

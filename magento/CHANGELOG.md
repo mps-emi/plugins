@@ -3,6 +3,12 @@
 `build.sh` refuses to build a version without an entry here. The version is the one in
 `mps-payments/composer.json`.
 
+## 1.0.1
+
+- The payment method is called **Powered by MPS**: at checkout, on the order and in Stores › Configuration ›
+  Sales › Payment Methods. A title still stored as the old default "MPS" is replaced on `setup:upgrade`
+  (`Setup/Patch/Data/RenameDefaultTitle`), in every scope; a title you chose yourself is kept.
+
 ## 1.0.0
 
 - **First major release**, and the first released since 0.1.0: it also brings 0.2.0 – 0.3.1, which were never

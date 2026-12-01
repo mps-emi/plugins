@@ -13,7 +13,7 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
+/*
  * Refunds a credit slip of an MPS order in MPS — the one place a PrestaShop refund becomes money back.
  *
  * PrestaShop makes a credit slip for a partial refund, a standard refund and a product return alike, and
@@ -36,11 +36,11 @@ class MpsPaymentsRefunder
     }
 
     /**
-     * @param Order          $order
-     * @param OrderSlip|null $slip  The slip just made (PrestaShop 9 passes it); null reads the order's newest.
+     * @param Order $order
+     * @param OrderSlip|null $slip the slip just made (PrestaShop 9 passes it); null reads the order's newest
      *
      * @return array|null [severity: success, warning or error; the message] for the employee, or null when
-     *                    the order is not an MPS order or the slip is for nothing.
+     *                    the order is not an MPS order or the slip is for nothing
      */
     public function refund(Order $order, $slip)
     {
@@ -145,7 +145,7 @@ class MpsPaymentsRefunder
     private function report(Order $order, $severity, $text)
     {
         if ('success' !== $severity) {
-            PrestaShopLogger::addLog('MPS Payments: ' . $text, 'error' === $severity ? 3 : 2, null, 'Order', (int) $order->id, true);
+            PrestaShopLogger::addLog('Powered by MPS: ' . $text, 'error' === $severity ? 3 : 2, null, 'Order', (int) $order->id, true);
         }
 
         $customer = new Customer((int) $order->id_customer);
@@ -167,7 +167,7 @@ class MpsPaymentsRefunder
 
             $message = new CustomerMessage();
             $message->id_customer_thread = $idThread;
-            $employee = Context::getContext()->employee;
+            $employee = $this->module->context()->employee;
             $message->id_employee = $employee ? (int) $employee->id : 0;
             $message->message = $text;
             $message->private = true;
@@ -179,6 +179,6 @@ class MpsPaymentsRefunder
 
     private function translator()
     {
-        return Context::getContext()->getTranslator();
+        return $this->module->getTranslator();
     }
 }

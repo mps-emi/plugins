@@ -1,10 +1,10 @@
-=== MPS Payments for WooCommerce ===
+=== Powered by MPS ===
 Contributors: mobilepaymentsolutions
 Tags: payments, woocommerce, card, belgium, mps
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,13 +24,29 @@ Shoppers choose MPS at checkout, pay on the MPS payment page and come back to yo
   MPS. Your API key needs the payments:refund scope for this. A test key always holds it; a live key
   holds it only when MPS granted it, so ask MPS when you request the key.
 
-This payment method sends the order amount, order number and your shop's return addresses to MPS
-(Mobile Payment Solutions) to open each payment.
+== External services ==
+
+This plugin connects to Mobile Payment Solutions (MPS) at `gateway.mps-emi.com` to start payments,
+check their status and issue refunds. An MPS merchant account with online payments enabled is
+required. The plugin authenticates API requests with the merchant's MPS API key.
+
+* When a shopper starts a payment, the plugin sends the order amount, the order number, the
+  success and failure return URLs, and a callback URL if the shop is publicly reachable over
+  HTTPS. MPS returns a URL for its hosted checkout, where the shopper enters their payment details.
+* The plugin sends the MPS payment reference to read the payment when the shopper returns, when a
+  valid payment notification arrives, or when a scheduled status check runs. Saving the plugin
+  settings also checks the API key using a payment reference that does not exist.
+* When a merchant requests a refund through WooCommerce, the plugin sends the MPS payment
+  reference, the refund amount and a standard refund reason code.
+
+[MPS Merchant Terms](https://www.mps-emi.com/en/termsconditions) ·
+[MPS Terms and Conditions for Online Payment Services](https://www.mps-emi.com/en/user-agreement) ·
+[MPS Privacy Policy](https://www.mps-emi.com/en/privacy)
 
 == Installation ==
 
 1. Plugins › Add New › Upload Plugin, choose the zip, then Activate.
-2. WooCommerce › Settings › Payments › MPS Payments.
+2. WooCommerce › Settings › Payments › Powered by MPS.
 3. Paste the API key and the webhook signing secret from the MPS platform (Online › Get started), tick
    Enable, Save.
 
@@ -48,7 +64,7 @@ will live. Replace it with your live key when you are ready.
 
 = How do I refund? =
 
-Open the order, click Refund, enter the amount and click Refund via MPS Payments. MPS holds every
+Open the order, click Refund, enter the amount and click Refund via Powered by MPS. MPS holds every
 refund for 4 hours, during which you can cancel it in MPS, then sends it. The order note names the
 MPS refund and says when it is sent. Your API key needs the payments:refund scope: a test key always
 has it, a live key only when MPS granted it to that key.
@@ -66,8 +82,22 @@ secret. Without it the plugin ignores notifications and settles orders by its ow
 shopper's return, a few minutes later rather than at once. A new key comes with a new secret, so
 paste it again when you switch keys.
 
+== Screenshots ==
+
+1. Set up Powered by MPS in WooCommerce with your MPS API key.
+2. Choose Powered by MPS in the WooCommerce block checkout.
+3. The WooCommerce order confirmation after a successful payment.
+4. The paid order in WooCommerce with its MPS payment reference.
+
 == Changelog ==
 
+
+= 1.0.1 =
+* The payment method is called "Powered by MPS": at checkout, in WooCommerce › Settings › Payments and
+  on the refund button. A shop that kept the old default title "MPS" gets the new name on update; a title
+  you chose yourself is kept.
+* Documented when the plugin connects to MPS, what it sends and which terms apply.
+* Added WooCommerce settings, checkout and order screenshots for WordPress.org.
 
 = 1.0.0 =
 * First major release, and the first released since 0.1.0: it also brings 0.2.0 – 0.3.2, which were never

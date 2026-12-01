@@ -13,7 +13,7 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
+/*
  * The MPS payments opened for carts, one row per checkout attempt: the table `{prefix}mpspayments_payment`.
  *
  * A cart becomes an order only once one of its payments is paid, so the attempt — not an order — is
@@ -28,10 +28,10 @@ if (!defined('_PS_VERSION_')) {
 
 class MpsPaymentsRepository
 {
-    const TABLE = 'mpspayments_payment';
+    public const TABLE = 'mpspayments_payment';
 
     /** How long MPS keeps an Idempotency-Key: an attempt older than this is never resent. */
-    const KEY_LIFETIME = 86400;
+    public const KEY_LIFETIME = 86400;
 
     public static function createTable()
     {
@@ -63,7 +63,7 @@ class MpsPaymentsRepository
     /**
      * Stores a new attempt, before its payment is opened.
      *
-     * @return array The attempt: id_mps_payment, return_token, idempotency_key, amount.
+     * @return array the attempt: id_mps_payment, return_token, idempotency_key, amount
      */
     public static function start($idCart, $idShop, $amount)
     {
@@ -90,8 +90,8 @@ class MpsPaymentsRepository
     public static function newIdempotencyKey($idCart)
     {
         $bytes = random_bytes(16);
-        $bytes[6] = chr(ord($bytes[6]) & 0x0f | 0x40);
-        $bytes[8] = chr(ord($bytes[8]) & 0x3f | 0x80);
+        $bytes[6] = chr(ord($bytes[6]) & 0x0F | 0x40);
+        $bytes[8] = chr(ord($bytes[8]) & 0x3F | 0x80);
 
         return 'prestashop-cart-' . (int) $idCart . '-' . vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($bytes), 4));
     }
@@ -103,9 +103,9 @@ class MpsPaymentsRepository
      * an outcome (failed, abandoned, paid), the amount changed, MPS no longer keeps its key, or it was
      * stored before attempts had keys.
      *
-     * @param array|null $attempt The cart's last attempt (lastForCart).
-     * @param int        $amount  The cart total now, in cents.
-     * @param int        $now
+     * @param array|null $attempt the cart's last attempt (lastForCart)
+     * @param int $amount the cart total now, in cents
+     * @param int $now
      *
      * @return bool
      */

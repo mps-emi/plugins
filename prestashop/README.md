@@ -1,4 +1,4 @@
-# MPS Payments for PrestaShop
+# Powered by MPS for PrestaShop
 
 A PrestaShop 8/9 payment module (`mpspayments`) that sends the shopper to the MPS-hosted checkout and
 makes the order once MPS says the cart was paid — the same flow as the WooCommerce plugin
@@ -162,7 +162,7 @@ of mounting the source.
 
 ## Configuration Settings
 
-Merchant settings live in **Modules › Module Manager › MPS Payments › Configure** (`ps_configuration`,
+Merchant settings live in **Modules › Module Manager › Powered by MPS › Configure** (`ps_configuration`,
 per shop in a multistore).
 
 | Setting | Source | Type | Required | Default | Description | Example |
@@ -172,7 +172,7 @@ per shop in a multistore).
 | `MPS_PAYMENTS_GATEWAY_URL` | module settings | string | No | `https://gateway.mps-emi.com` | Gateway the module calls for payments and refunds. Only an absolute `https://` URL is saved, or empty for the default; anything else shows an error and keeps the stored value. | `https://gateway.mps-emi.dev` |
 | `_PS_MPS_PAYMENTS_GATEWAY_URL_` | PHP constant in `config/defines_custom.inc.php` | string | No | unset | Overrides `MPS_PAYMENTS_GATEWAY_URL` (the field turns read-only), for development against a local or staging gateway. | `http://host.containers.internal:7280` |
 | `MPS_PAYMENTS_DEBUG` | module settings | bool | No | `0` | Log every call to Advanced Parameters › Logs (object type `MpsPayments`): outgoing (method, path, status, duration, payment reference and state) and incoming (returns, webhooks). Never the API key, secrets, `checkoutUrl` or the return URLs. | `1` |
-| `MPS_PAYMENTS_TITLE` | module settings | string | No | empty → "Pay with MPS", translated | The option's name at checkout. | `MPS` |
+| `MPS_PAYMENTS_TITLE` | module settings | string | No | empty → "Powered by MPS", the same in every language | The option's name at checkout. Only a title typed by the merchant is stored, so no upgrade step is needed: an empty title shows the new default. | `Powered by MPS` |
 | `MPS_PAYMENTS_DESCRIPTION` | module settings | string | No | empty → a standard text, translated | Shown under the title at checkout. | `Pay on the MPS page.` |
 | `MPS_PAYMENTS_CRON_TOKEN` | generated on install | string | — | random | The secret in the scheduled-check URL; a call without it gets 403. | — |
 | `PS_PORT` | env var for `dev/*.sh` | int | No | `8090` | Port of the dev shop. | `8091` |

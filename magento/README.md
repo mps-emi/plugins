@@ -18,6 +18,7 @@ the order from the payment as the gateway reports it — the same flow as the Wo
 | `mps-payments/Block/Info.php` | The payment on the order: the MPS payment reference (`paymentInfoKeys`), labelled. |
 | `mps-payments/Model/System/MissingApiKey.php` | The admin system message (every admin page) while MPS is enabled for a store without an API key (`etc/adminhtml/di.xml`). |
 | `mps-payments/Setup/Patch/Data/RemoveClientCredentials.php` | 1.0.0's upgrade: deletes a stored `client_id` / `client_secret` in every scope, and the tokens they bought from the cache. |
+| `mps-payments/Setup/Patch/Data/RenameDefaultTitle.php` | 1.0.1's upgrade: a stored title still equal to the old default `MPS` becomes `Powered by MPS`, in every scope. |
 | `mps-payments/Model/Signature.php`, `CallbackUrl.php`, `Outcome.php`, `Notification.php`, `Refund.php` | The pure rules, with no Magento dependency. |
 | `mps-payments/i18n/` | nl_NL, nl_BE, fr_FR, fr_BE. English is the source. |
 | `tests/run.php` | The pure rules, the gateway calls and the refund outcomes, tested without Magento (`tests/magento.php` stands in for the few Magento classes they touch). |
@@ -178,7 +179,7 @@ block, errors do), the malware scan, and Adobe Commerce (not Open Source) editio
 
 ## Configuration Settings
 
-Merchant settings live in **Stores › Configuration › Sales › Payment Methods › MPS Payments** (paths
+Merchant settings live in **Stores › Configuration › Sales › Payment Methods › Powered by MPS** (paths
 `payment/mps_payments/*` in `core_config_data`). Any of them can also be set with `bin/magento config:set`,
 in `app/etc/env.php` (`system/default/payment/mps_payments/...`, which locks the field in the admin), or as
 an environment variable `CONFIG__DEFAULT__PAYMENT__MPS_PAYMENTS__<FIELD>`.
@@ -190,7 +191,7 @@ an environment variable `CONFIG__DEFAULT__PAYMENT__MPS_PAYMENTS__<FIELD>`.
 | `webhook_secret` | module settings (website), stored encrypted | string | No | empty | Signing secret, shown with every key (test and live) in the MPS platform under **Online › Get started**; a new key has a new one. When set, notifications are acted on only when `X-Mps-Signature` matches (else 401). When empty, notifications are ignored (200) and orders are settled by the return and the scheduled reads only — MPS sends no webhooks for a key without a secret anyway. | `whsec_…` |
 | `gateway_url` | module settings (website) | string | No | `https://gateway.mps-emi.com` | Gateway the module calls for payments and refunds. Set it in `env.php` or the environment for development against a local or staging gateway. | `https://gateway.mps-emi.dev` |
 | `debug` | module settings (website) | bool | No | `0` | Log every call to `var/log/mps_payments.log`: outgoing (method, path, status, duration, payment reference and state) and incoming (returns, webhooks). Never the API key, secrets, `checkoutUrl` or the return URLs. | `1` |
-| `title` | module settings (store view) | string | No | `MPS` | The method's name at checkout. | `MPS` |
+| `title` | module settings (store view) | string | No | `Powered by MPS` | The method's name at checkout. Upgrading to 1.0.1 replaces a stored `MPS` (`Setup/Patch/Data/RenameDefaultTitle`); any other stored title is kept. | `Powered by MPS` |
 | `instructions` | module settings (store view) | string | No | translated default | Shown under the title at checkout. The default is translated; a merchant's own text is shown as typed. | `Pay on the MPS page.` |
 | `allowspecific`, `specificcountry` | module settings (website) | bool, country list | No | all countries | Magento's usual billing-country restriction. | `1`, `BE,NL` |
 | `sort_order` | module settings (website) | int | No | `10` | Position among the payment methods. | `1` |

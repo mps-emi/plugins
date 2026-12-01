@@ -13,7 +13,7 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
+/*
  * Whether MPS could call a URL back. MPS refuses a callback that is not HTTPS on a publicly routable
  * host — and refuses the whole payment with it — so a shop on localhost or a private address sends none
  * and is settled by the return and the scheduled checks instead.

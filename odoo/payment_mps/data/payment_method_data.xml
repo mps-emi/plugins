@@ -3,7 +3,7 @@
 
     <!-- One method: the shopper picks card or banking app on the MPS checkout itself. -->
     <record id="payment_method_mps" model="payment.method">
-        <field name="name">MPS</field>
+        <field name="name">Powered by MPS</field>
         <field name="code">mps</field>
         <field name="sequence">10</field>
         <field name="provider_id" ref="payment_provider_mps"/>

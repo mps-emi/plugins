@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="checkout.payment.methods">
+            <!-- "as" must be the payment method code: Hyvä Checkout renders this block when mps_payments is selected. -->
+            <block name="checkout.payment.method.mps_payments"
+                   as="mps_payments"
+                   template="Mps_PaymentsHyva::component/payment/method/mps-payments.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Mps\PaymentsHyva\ViewModel\MethodNotice</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

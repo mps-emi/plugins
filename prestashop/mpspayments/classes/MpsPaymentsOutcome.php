@@ -13,7 +13,7 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
+/*
  * What a payment read from MPS means for the cart it was opened for.
  */
 if (!defined('_PS_VERSION_')) {
@@ -22,15 +22,15 @@ if (!defined('_PS_VERSION_')) {
 
 class MpsPaymentsOutcome
 {
-    const PAID = 'paid';
-    const PARTIAL = 'partial';
-    const FAILED = 'failed';
-    const ABANDONED = 'abandoned';
-    const PENDING = 'pending';
+    public const PAID = 'paid';
+    public const PARTIAL = 'partial';
+    public const FAILED = 'failed';
+    public const ABANDONED = 'abandoned';
+    public const PENDING = 'pending';
 
     /**
-     * @param array $payment  The payment as GET /api/payments/internet/{reference} returns it.
-     * @param int   $expected The amount asked for, in cents.
+     * @param array $payment the payment as GET /api/payments/internet/{reference} returns it
+     * @param int $expected the amount asked for, in cents
      *
      * @return string
      */

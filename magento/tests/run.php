@@ -19,6 +19,7 @@ require __DIR__ . '/../mps-payments/Model/Refund.php';
 require __DIR__ . '/../mps-payments/Model/Refunder.php';
 require __DIR__ . '/../mps-payments/Model/System/MissingApiKey.php';
 require __DIR__ . '/../mps-payments/Setup/Patch/Data/RemoveClientCredentials.php';
+require __DIR__ . '/../mps-payments/Setup/Patch/Data/RenameDefaultTitle.php';
 
 use Magento\Framework\App\CacheInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
@@ -37,6 +38,7 @@ use Mps\Payments\Model\Refunder;
 use Mps\Payments\Model\Signature;
 use Mps\Payments\Model\System\MissingApiKey;
 use Mps\Payments\Setup\Patch\Data\RemoveClientCredentials;
+use Mps\Payments\Setup\Patch\Data\RenameDefaultTitle;
 
 $failures = 0;
 
@@ -282,6 +284,15 @@ check('upgrade: nothing else is removed from the cache', '3' === ($cache->entrie
 $setup = new \Magento\Framework\Setup\ModuleDataSetupInterface([]);
 (new RemoveClientCredentials($setup, new CacheInterface(), new \Magento\Framework\Encryption\EncryptorInterface()))->apply();
 check('upgrade: a shop that never had a client ID still has the delete run, harmlessly', 1 === count($setup->connection->deleted));
+
+// Upgrading to 1.0.1: the method is called "Powered by MPS". A title still stored as the old default "MPS", in any
+// scope, is replaced; a title the merchant chose is not touched, and a scope without a stored title takes config.xml's.
+$setup = new \Magento\Framework\Setup\ModuleDataSetupInterface([]);
+$patch = new RenameDefaultTitle($setup);
+check('rename: the patch returns itself and depends on nothing', $patch === $patch->apply() && [] === RenameDefaultTitle::getDependencies() && [] === $patch->getAliases());
+check('rename: only a stored title equal to the old default becomes Powered by MPS', [['core_config_data', ['value' => 'Powered by MPS'], ['path = ?' => 'payment/mps_payments/title', 'value = ?' => 'MPS']]] === $setup->connection->updated);
+check('rename: the default title in config.xml is Powered by MPS', 'Powered by MPS' === (string) simplexml_load_file(__DIR__ . '/../mps-payments/etc/config.xml')->default->payment->mps_payments->title);
+check('rename: the admin lists the method as Powered by MPS', 'Powered by MPS' === (string) simplexml_load_file(__DIR__ . '/../mps-payments/etc/adminhtml/system.xml')->xpath('//group[@id="mps_payments"]/label')[0]);
 
 // Refunds: a credit memo refunded online is a POST /api/payments/{paymentReference}/refunds for its total in
 // cents, with an Idempotency-Key derived from it, and what MPS answers decides whether the credit memo is saved.

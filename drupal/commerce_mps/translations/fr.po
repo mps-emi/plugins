@@ -1,0 +1,121 @@
+# French translation of Commerce MPS (commerce_mps). English is the source.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: commerce_mps 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Advanced"
+msgstr "Avancé"
+
+msgid "An MPS API key starts with mps_live_ or mps_test_."
+msgstr "Une clé API MPS commence par mps_live_ ou mps_test_."
+
+msgid "API key"
+msgstr "Clé API"
+
+msgid "Connected to MPS with a live key."
+msgstr "Connecté à MPS avec une clé live."
+
+msgid "Connected to MPS with a test key. The MPS checkout shows a test-mode banner and takes only the MPS test cards: no card is charged and nothing is paid out. The key works until it is replaced or revoked."
+msgstr "Connecté à MPS avec une clé de test. La page de paiement MPS affiche un bandeau de test et n'accepte que les cartes de test MPS : aucune carte n'est débitée et rien n'est versé. La clé fonctionne jusqu'à ce qu'elle soit remplacée ou révoquée."
+
+msgid "Debug log"
+msgstr "Journal de débogage"
+
+msgid "From the MPS platform, under Online › Get started. A key starting mps_test_ is a test key: the MPS checkout takes only the MPS test cards and no card is charged."
+msgstr "Depuis la plateforme MPS, sous En ligne › Commencer. Une clé qui commence par mps_test_ est une clé de test : la page de paiement MPS n'accepte que les cartes de test MPS et aucune carte n'est débitée."
+
+msgid "Gateway URL"
+msgstr "URL de la passerelle"
+
+msgid "Leave as it is unless MPS asks you to change it."
+msgstr "Ne modifiez pas, sauf à la demande de MPS."
+
+msgid "Log every call to MPS in the site log (channel commerce_mps). Never the API key, the signing secret or payment links."
+msgstr "Journaliser chaque appel à MPS dans le journal du site (canal commerce_mps). Jamais la clé API, le secret de signature ni les liens de paiement."
+
+msgid "MPS approved @approved of @expected (payment @reference). Check before shipping."
+msgstr "MPS a approuvé @approved sur @expected (paiement @reference). Vérifiez avant l'expédition."
+
+msgid "MPS cannot refund payment @reference right now: it is not paid yet, or another refund of it is being made. Try again in a moment."
+msgstr "MPS ne peut pas rembourser le paiement @reference pour l'instant : il n'est pas encore payé, ou un autre remboursement est en cours. Réessayez dans un instant."
+
+msgid "MPS could not be reached to check the key (@reason). It is saved; place a test order to check it."
+msgstr "MPS n'a pas pu être joint pour vérifier la clé (@reason). Elle est enregistrée ; passez une commande de test pour la vérifier."
+
+msgid "MPS did not accept the API key. Check it in the payment gateway settings."
+msgstr "MPS n'a pas accepté la clé API. Vérifiez-la dans les paramètres de la passerelle de paiement."
+
+msgid "MPS did not answer. The refund may still have been made: try again with the same amount, it is never refunded twice. Or check the payment in MPS."
+msgstr "MPS n'a pas répondu. Le remboursement a peut-être quand même été effectué : réessayez avec le même montant, il n'est jamais remboursé deux fois. Ou vérifiez le paiement dans MPS."
+
+msgid "MPS did not confirm the refund. Check the payment in MPS before trying again."
+msgstr "MPS n'a pas confirmé le remboursement. Vérifiez le paiement dans MPS avant de réessayer."
+
+msgid "MPS does not know payment @reference for this API key. A test key cannot refund a live payment, nor a live key a test payment."
+msgstr "MPS ne connaît pas le paiement @reference pour cette clé API. Une clé de test ne peut pas rembourser un paiement live, ni une clé live un paiement de test."
+
+msgid "MPS payment @reference failed."
+msgstr "Paiement MPS @reference échoué."
+
+msgid "MPS payment @reference opened; shopper sent to the MPS checkout."
+msgstr "Paiement MPS @reference ouvert ; client redirigé vers la page de paiement MPS."
+
+msgid "MPS payment @reference paid."
+msgstr "Paiement MPS @reference payé."
+
+msgid "MPS refund @id is being processed."
+msgstr "Le remboursement MPS @id est en cours de traitement."
+
+msgid "MPS refund @id is being processed. It is sent after @until and can be canceled in MPS until then."
+msgstr "Le remboursement MPS @id est en cours de traitement. Il est envoyé après le @until et peut être annulé dans MPS jusque-là."
+
+msgid "MPS refund @id refunded."
+msgstr "Remboursement MPS @id effectué."
+
+msgid "MPS refund @id was canceled. Nothing was refunded."
+msgstr "Le remboursement MPS @id a été annulé. Rien n'a été remboursé."
+
+msgid "MPS refused the API key (@status). Create a new key in the MPS platform and paste it with its webhook signing secret."
+msgstr "MPS a refusé la clé API (@status). Créez une nouvelle clé dans la plateforme MPS et collez-la avec son secret de signature des webhooks."
+
+msgid "MPS refused the refund (@reason). Nothing was refunded."
+msgstr "MPS a refusé le remboursement (@reason). Rien n'a été remboursé."
+
+msgid "MPS refused the refund. Check the amount against what is left to refund of the payment."
+msgstr "MPS a refusé le remboursement. Comparez le montant à ce qui reste à rembourser du paiement."
+
+msgid "MPS refused the refund: @errors"
+msgstr "MPS a refusé le remboursement : @errors"
+
+msgid "No webhook signing secret: webhooks are ignored, and orders are settled when the shopper returns and by the scheduled checks."
+msgstr "Pas de secret de signature des webhooks : les webhooks sont ignorés, et les commandes sont réglées au retour du client et par les vérifications planifiées."
+
+msgid "Powered by MPS"
+msgstr "Powered by MPS"
+
+msgid "Refunds go through MPS with an API key, and this gateway has none. Paste an API key from the MPS platform (Online › Get started) in the payment gateway settings."
+msgstr "Les remboursements passent par MPS avec une clé API, et cette passerelle n'en a pas. Collez une clé API depuis la plateforme MPS (En ligne › Commencer) dans les paramètres de la passerelle de paiement."
+
+msgid "Shown with your key in the MPS platform (whsec_…). With it, orders are confirmed the moment MPS is paid; without it, webhooks are ignored and orders are settled when the shopper returns and by the scheduled checks."
+msgstr "Affiché avec votre clé dans la plateforme MPS (whsec_…). Avec lui, les commandes sont confirmées dès que MPS est payé ; sans lui, les webhooks sont ignorés et les commandes sont réglées au retour du client et par les vérifications planifiées."
+
+msgid "The shopper left MPS payment @reference without paying."
+msgstr "Le client a quitté le paiement MPS @reference sans payer."
+
+msgid "This payment has no MPS payment reference to refund."
+msgstr "Ce paiement n'a pas de référence de paiement MPS à rembourser."
+
+msgid "Webhook signing secret"
+msgstr "Secret de signature des webhooks"
+
+msgid "Your MPS API key may not refund: it lacks the payments:refund permission. A live key has it only when MPS granted it: ask MPS to grant it to your key. A test key always has it. Nothing was refunded."
+msgstr "Votre clé API MPS ne peut pas rembourser : l'autorisation payments:refund lui manque. Une clé live ne l'a que si MPS l'a accordée : demandez à MPS de l'accorder à votre clé. Une clé de test l'a toujours. Rien n'a été remboursé."
+
+msgid "Your payment was not completed. Please try again or choose another payment method."
+msgstr "Votre paiement n'a pas abouti. Réessayez ou choisissez un autre moyen de paiement."

@@ -13,7 +13,7 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
+/*
  * Whether a value may be saved as the gateway URL: an absolute HTTPS URL. The API key is sent there,
  * so anything else is refused on the settings page and the stored value kept.
  */

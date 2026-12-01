@@ -1,0 +1,12 @@
+{
+  "name": "hyva-themes/magento2-hyva-checkout",
+  "description": "NOT Hyvä Checkout. A stand-in with only the classes Mps_PaymentsHyva touches, so tests/run.php and dev/check.sh can compile the add-on without a Hyvä Checkout licence. Never ship it.",
+  "type": "magento2-module",
+  "version": "1.1.13",
+  "license": "OSL-3.0",
+  "require": { "magento/framework": "*", "magento/module-quote": "*" },
+  "autoload": {
+    "files": ["registration.php"],
+    "psr-4": { "Hyva\\Checkout\\": "" }
+  }
+}

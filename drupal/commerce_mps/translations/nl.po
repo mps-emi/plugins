@@ -1,0 +1,121 @@
+# Dutch translation of Commerce MPS (commerce_mps). English is the source.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: commerce_mps 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Advanced"
+msgstr "Geavanceerd"
+
+msgid "An MPS API key starts with mps_live_ or mps_test_."
+msgstr "Een MPS-API-sleutel begint met mps_live_ of mps_test_."
+
+msgid "API key"
+msgstr "API-sleutel"
+
+msgid "Connected to MPS with a live key."
+msgstr "Verbonden met MPS met een live sleutel."
+
+msgid "Connected to MPS with a test key. The MPS checkout shows a test-mode banner and takes only the MPS test cards: no card is charged and nothing is paid out. The key works until it is replaced or revoked."
+msgstr "Verbonden met MPS met een testsleutel. De betaalpagina van MPS toont een testbanner en aanvaardt enkel de MPS-testkaarten: er wordt geen kaart gedebiteerd en niets uitbetaald. De sleutel werkt tot hij wordt vervangen of ingetrokken."
+
+msgid "Debug log"
+msgstr "Foutopsporingslog"
+
+msgid "From the MPS platform, under Online › Get started. A key starting mps_test_ is a test key: the MPS checkout takes only the MPS test cards and no card is charged."
+msgstr "Uit het MPS-platform, onder Online › Aan de slag. Een sleutel die met mps_test_ begint, is een testsleutel: de betaalpagina van MPS aanvaardt enkel de MPS-testkaarten en er wordt geen kaart gedebiteerd."
+
+msgid "Gateway URL"
+msgstr "Gateway-URL"
+
+msgid "Leave as it is unless MPS asks you to change it."
+msgstr "Niet wijzigen, tenzij MPS u daarom vraagt."
+
+msgid "Log every call to MPS in the site log (channel commerce_mps). Never the API key, the signing secret or payment links."
+msgstr "Elke oproep naar MPS loggen in het sitelog (kanaal commerce_mps). Nooit de API-sleutel, het ondertekeningsgeheim of betaallinks."
+
+msgid "MPS approved @approved of @expected (payment @reference). Check before shipping."
+msgstr "MPS keurde @approved van @expected goed (betaling @reference). Controleer dit vóór verzending."
+
+msgid "MPS cannot refund payment @reference right now: it is not paid yet, or another refund of it is being made. Try again in a moment."
+msgstr "MPS kan betaling @reference nu niet terugbetalen: ze is nog niet betaald, of er wordt al een andere terugbetaling van gemaakt. Probeer het zo meteen opnieuw."
+
+msgid "MPS could not be reached to check the key (@reason). It is saved; place a test order to check it."
+msgstr "MPS was niet bereikbaar om de sleutel te controleren (@reason). Hij is opgeslagen; plaats een testbestelling om hem te controleren."
+
+msgid "MPS did not accept the API key. Check it in the payment gateway settings."
+msgstr "MPS heeft de API-sleutel niet aanvaard. Controleer hem in de instellingen van de betaalgateway."
+
+msgid "MPS did not answer. The refund may still have been made: try again with the same amount, it is never refunded twice. Or check the payment in MPS."
+msgstr "MPS heeft niet geantwoord. De terugbetaling kan toch zijn gebeurd: probeer het opnieuw met hetzelfde bedrag, het wordt nooit twee keer terugbetaald. Of controleer de betaling in MPS."
+
+msgid "MPS did not confirm the refund. Check the payment in MPS before trying again."
+msgstr "MPS heeft de terugbetaling niet bevestigd. Controleer de betaling in MPS voordat u het opnieuw probeert."
+
+msgid "MPS does not know payment @reference for this API key. A test key cannot refund a live payment, nor a live key a test payment."
+msgstr "MPS kent betaling @reference niet voor deze API-sleutel. Een testsleutel kan geen live betaling terugbetalen, en een live sleutel geen testbetaling."
+
+msgid "MPS payment @reference failed."
+msgstr "MPS-betaling @reference mislukt."
+
+msgid "MPS payment @reference opened; shopper sent to the MPS checkout."
+msgstr "MPS-betaling @reference geopend; klant doorgestuurd naar de betaalpagina van MPS."
+
+msgid "MPS payment @reference paid."
+msgstr "MPS-betaling @reference betaald."
+
+msgid "MPS refund @id is being processed."
+msgstr "MPS-terugbetaling @id wordt verwerkt."
+
+msgid "MPS refund @id is being processed. It is sent after @until and can be canceled in MPS until then."
+msgstr "MPS-terugbetaling @id wordt verwerkt. Ze wordt na @until verstuurd en kan tot dan in MPS worden geannuleerd."
+
+msgid "MPS refund @id refunded."
+msgstr "MPS-terugbetaling @id terugbetaald."
+
+msgid "MPS refund @id was canceled. Nothing was refunded."
+msgstr "MPS-terugbetaling @id werd geannuleerd. Er werd niets terugbetaald."
+
+msgid "MPS refused the API key (@status). Create a new key in the MPS platform and paste it with its webhook signing secret."
+msgstr "MPS weigerde de API-sleutel (@status). Maak een nieuwe sleutel aan in het MPS-platform en plak hem met zijn ondertekeningsgeheim voor webhooks."
+
+msgid "MPS refused the refund (@reason). Nothing was refunded."
+msgstr "MPS weigerde de terugbetaling (@reason). Er werd niets terugbetaald."
+
+msgid "MPS refused the refund. Check the amount against what is left to refund of the payment."
+msgstr "MPS weigerde de terugbetaling. Vergelijk het bedrag met wat er van de betaling nog terug te betalen is."
+
+msgid "MPS refused the refund: @errors"
+msgstr "MPS weigerde de terugbetaling: @errors"
+
+msgid "No webhook signing secret: webhooks are ignored, and orders are settled when the shopper returns and by the scheduled checks."
+msgstr "Geen ondertekeningsgeheim voor webhooks: webhooks worden genegeerd, en bestellingen worden afgehandeld wanneer de klant terugkeert en door de geplande controles."
+
+msgid "Powered by MPS"
+msgstr "Powered by MPS"
+
+msgid "Refunds go through MPS with an API key, and this gateway has none. Paste an API key from the MPS platform (Online › Get started) in the payment gateway settings."
+msgstr "Terugbetalingen verlopen via MPS met een API-sleutel, en deze gateway heeft er geen. Plak een API-sleutel uit het MPS-platform (Online › Aan de slag) in de instellingen van de betaalgateway."
+
+msgid "Shown with your key in the MPS platform (whsec_…). With it, orders are confirmed the moment MPS is paid; without it, webhooks are ignored and orders are settled when the shopper returns and by the scheduled checks."
+msgstr "Wordt bij uw sleutel getoond in het MPS-platform (whsec_…). Hiermee worden bestellingen bevestigd zodra MPS betaald is; zonder geheim worden webhooks genegeerd en worden bestellingen afgehandeld wanneer de klant terugkeert en door de geplande controles."
+
+msgid "The shopper left MPS payment @reference without paying."
+msgstr "De klant verliet MPS-betaling @reference zonder te betalen."
+
+msgid "This payment has no MPS payment reference to refund."
+msgstr "Deze betaling heeft geen MPS-betalingsreferentie om terug te betalen."
+
+msgid "Webhook signing secret"
+msgstr "Ondertekeningsgeheim voor webhooks"
+
+msgid "Your MPS API key may not refund: it lacks the payments:refund permission. A live key has it only when MPS granted it: ask MPS to grant it to your key. A test key always has it. Nothing was refunded."
+msgstr "Uw MPS-API-sleutel mag niet terugbetalen: de machtiging payments:refund ontbreekt. Een live sleutel heeft ze enkel als MPS ze heeft toegekend: vraag MPS ze aan uw sleutel toe te kennen. Een testsleutel heeft ze altijd. Er werd niets terugbetaald."
+
+msgid "Your payment was not completed. Please try again or choose another payment method."
+msgstr "Uw betaling is niet voltooid. Probeer het opnieuw of kies een andere betaalmethode."

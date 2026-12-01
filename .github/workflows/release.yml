@@ -19,7 +19,7 @@ on:
       plugin:
         description: Plugin to release
         type: choice
-        options: [woocommerce, magento, prestashop, odoo]
+        options: [woocommerce, magento, magento-hyva, prestashop, odoo, drupal, wix]
       publish:
         description: Publish the GitHub Release (off = build only)
         type: boolean
@@ -53,7 +53,7 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             plugins=("$INPUT_PLUGIN")
           else
-            for plugin in woocommerce magento prestashop odoo; do
+            for plugin in woocommerce magento magento-hyva prestashop odoo drupal wix; do
               tag="$plugin-v$(.github/version.sh "$plugin")"
               if gh release view "$tag" >/dev/null 2>&1; then
                 echo "$tag is released already"

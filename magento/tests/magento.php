@@ -95,6 +95,7 @@ namespace Magento\Framework\Setup {
         {
             $this->connection = new class ($rows) {
                 public array $deleted = [];
+                public array $updated = [];
 
                 public function __construct(private readonly array $rows)
                 {
@@ -128,6 +129,12 @@ namespace Magento\Framework\Setup {
                 public function delete($table, $where = ''): int
                 {
                     $this->deleted[] = [$table, $where];
+                    return 0;
+                }
+
+                public function update($table, array $bind, $where = ''): int
+                {
+                    $this->updated[] = [$table, $bind, $where];
                     return 0;
                 }
             };

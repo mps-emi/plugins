@@ -41,7 +41,7 @@ class Refunder
         }
 
         if (!$this->config->hasCredentials($storeId)) {
-            throw new LocalizedException(__('Refunds go through MPS with an API key, and this shop has none. Paste an API key from the MPS platform (Online › Get started) under Stores › Configuration › Sales › Payment Methods › MPS Payments, or refund offline.'));
+            throw new LocalizedException(__('Refunds go through MPS with an API key, and this shop has none. Paste an API key from the MPS platform (Online › Get started) under Stores › Configuration › Sales › Payment Methods › Powered by MPS, or refund offline.'));
         }
 
         $cents = Outcome::cents($amount);
@@ -107,7 +107,7 @@ class Refunder
             400 => '' !== ($errors = Refund::errors($e->responseBody))
                 ? __('MPS refused the refund: %1', $errors)
                 : __('MPS refused the refund. Check the amount against what is left to refund of the payment.'),
-            401 => __('MPS did not accept the API key. Check it under Stores › Configuration › Sales › Payment Methods › MPS Payments.'),
+            401 => __('MPS did not accept the API key. Check it under Stores › Configuration › Sales › Payment Methods › Powered by MPS.'),
             403 => __('Your MPS API key may not refund: it lacks the payments:refund permission. A live key has it only when MPS granted it: ask MPS to grant it to your key. A test key always has it. Nothing was refunded.'),
             404 => __('MPS does not know payment %1 for this API key. A test key cannot refund a live payment, nor a live key a test payment.', $paymentReference),
             409, 429 => __('MPS cannot refund payment %1 right now: it is not paid yet, or another refund of it is being made. Try again in a moment.', $paymentReference),

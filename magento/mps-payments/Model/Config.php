@@ -7,7 +7,7 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
 
 /**
- * The merchant's settings under Stores › Configuration › Sales › Payment Methods › MPS Payments.
+ * The merchant's settings under Stores › Configuration › Sales › Payment Methods › Powered by MPS.
  * The API key and the webhook secret are declared encrypted in config.xml, so they are read here already decrypted.
  */
 class Config

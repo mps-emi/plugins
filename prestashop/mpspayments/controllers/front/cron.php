@@ -13,7 +13,7 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
+/*
  * The scheduled checks: re-reads the MPS payments still open, at 10 min, 30 min, 1 h and 6 h after each
  * was opened. This is what settles a cart on a shop that cannot receive webhooks — localhost, or a private
  * network — when the shopper closes the tab. Call it every five minutes, with the token from the module's
@@ -26,7 +26,7 @@ if (!defined('_PS_VERSION_')) {
 class MpsPaymentsCronModuleFrontController extends ModuleFrontController
 {
     /** Seconds after opening at which a check runs. */
-    const DELAYS = [600, 1800, 3600, 21600];
+    public const DELAYS = [600, 1800, 3600, 21600];
 
     /** @var MpsPayments */
     public $module;

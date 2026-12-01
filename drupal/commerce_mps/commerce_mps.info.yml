@@ -1,0 +1,11 @@
+name: 'Commerce MPS'
+type: module
+description: 'MPS payments for Drupal Commerce: the shopper pays on the MPS-hosted checkout, and the order is settled from the payment as MPS reports it.'
+package: Commerce (contrib)
+core_version_requirement: ^10.3 || ^11
+php: 8.1
+version: '1.0.1'
+dependencies:
+  - commerce:commerce_payment
+  - commerce:commerce_checkout
+'interface translation project': commerce_mps

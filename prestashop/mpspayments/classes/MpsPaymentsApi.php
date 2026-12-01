@@ -13,7 +13,7 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
+/*
  * The MPS payments gateway, as this module uses it: create an internet payment, read it back, refund it.
  *
  * Everything else about the merchant — which wallet, which shop name the shopper sees — comes from the
@@ -26,13 +26,13 @@ if (!defined('_PS_VERSION_')) {
 
 class MpsPaymentsApi
 {
-    const TIMEOUT = 20;
+    public const TIMEOUT = 20;
 
     /** What a test API key starts with; a live one starts mps_live_. */
-    const TEST_API_KEY_PREFIX = 'mps_test_';
+    public const TEST_API_KEY_PREFIX = 'mps_test_';
 
     /** A payment reference no payment has, read to prove an API key: MPS answers 404 to a key it accepts. */
-    const CREDENTIAL_CHECK_REFERENCE = 'mps-credential-check';
+    public const CREDENTIAL_CHECK_REFERENCE = 'mps-credential-check';
 
     /** @var string */
     private $baseUrl;
@@ -44,9 +44,9 @@ class MpsPaymentsApi
     private $log;
 
     /**
-     * @param string   $baseUrl The gateway, e.g. https://gateway.mps-emi.com.
-     * @param string   $apiKey  The API key: mps_live_…, or mps_test_… for a test key.
-     * @param callable $log     Receives ( message, severity ): 1 worked, 2 refused, 3 no answer.
+     * @param string $baseUrl The gateway, e.g. https://gateway.mps-emi.com.
+     * @param string $apiKey the API key: mps_live_…, or mps_test_… for a test key
+     * @param callable $log receives ( message, severity ): 1 worked, 2 refused, 3 no answer
      */
     public function __construct($baseUrl, $apiKey, callable $log)
     {
@@ -59,12 +59,12 @@ class MpsPaymentsApi
      * Opens a payment on the hosted checkout. Sent again with the same key and body, MPS answers with the
      * payment the first send opened, never a second one.
      *
-     * @param array  $body           amount (cents), reference, successUrl, failureUrl and optionally callbackUrl.
-     * @param string $idempotencyKey The checkout attempt's (MpsPaymentsRepository::newIdempotencyKey).
+     * @param array $body amount (cents), reference, successUrl, failureUrl and optionally callbackUrl
+     * @param string $idempotencyKey the checkout attempt's (MpsPaymentsRepository::newIdempotencyKey)
      *
-     * @return array paymentReference and checkoutUrl.
+     * @return array paymentReference and checkoutUrl
      *
-     * @throws Exception When the gateway refuses or cannot be reached.
+     * @throws Exception when the gateway refuses or cannot be reached
      */
     public function createPayment(array $body, $idempotencyKey)
     {
@@ -86,11 +86,11 @@ class MpsPaymentsApi
     /**
      * Reads a payment back: the only authority on whether it was paid.
      *
-     * @param string $paymentReference As returned by create.
+     * @param string $paymentReference as returned by create
      *
-     * @return array paymentReference, state, amount, currency and reference.
+     * @return array paymentReference, state, amount, currency and reference
      *
-     * @throws Exception When the gateway refuses or cannot be reached.
+     * @throws Exception when the gateway refuses or cannot be reached
      */
     public function getPayment($paymentReference)
     {
@@ -101,13 +101,13 @@ class MpsPaymentsApi
      * Refunds a payment, in full or in part: POST /api/payments/{paymentReference}/refunds. Unlike the
      * other calls it does not throw on a refusal: what MPS answered is the outcome (MpsPaymentsRefund::outcome).
      *
-     * @param string $paymentReference The payment to refund, as returned by create.
-     * @param array  $body             amount (cents) and reason (MpsPaymentsRefund::body).
-     * @param string $idempotencyKey   The same for a resend of the same refund (MpsPaymentsRefund::idempotencyKey).
+     * @param string $paymentReference the payment to refund, as returned by create
+     * @param array $body amount (cents) and reason (MpsPaymentsRefund::body)
+     * @param string $idempotencyKey the same for a resend of the same refund (MpsPaymentsRefund::idempotencyKey)
      *
      * @return array [HTTP status, decoded response body]
      *
-     * @throws Exception When the gateway cannot be reached.
+     * @throws Exception when the gateway cannot be reached
      */
     public function createRefund($paymentReference, array $body, $idempotencyKey)
     {
@@ -120,7 +120,7 @@ class MpsPaymentsApi
      * Proves the API key when it is saved. There is no token to fetch, so a payment that does not exist is
      * read with it instead: 404 means MPS accepted the key.
      *
-     * @throws Exception When there is no key, or MPS refuses it.
+     * @throws Exception when there is no key, or MPS refuses it
      */
     public function verifyCredentials()
     {
@@ -155,14 +155,14 @@ class MpsPaymentsApi
     }
 
     /**
-     * @param string     $method HTTP method.
-     * @param string     $path   Path under the gateway.
-     * @param array|null $body    JSON body, if any.
-     * @param array      $headers Extra headers.
+     * @param string $method HTTP method
+     * @param string $path path under the gateway
+     * @param array|null $body JSON body, if any
+     * @param array $headers extra headers
      *
-     * @return array The response's data.
+     * @return array the response's data
      *
-     * @throws Exception On anything other than 2xx.
+     * @throws Exception on anything other than 2xx
      */
     private function call($method, $path, $body = null, array $headers = [])
     {
@@ -178,14 +178,14 @@ class MpsPaymentsApi
     /**
      * One request, logged, whatever its status.
      *
-     * @param string     $method  HTTP method.
-     * @param string     $path    Path under the gateway.
-     * @param array|null $body    JSON body, if any.
-     * @param array      $headers Extra headers.
+     * @param string $method HTTP method
+     * @param string $path path under the gateway
+     * @param array|null $body JSON body, if any
+     * @param array $headers extra headers
      *
      * @return array [HTTP status, decoded response body (an empty array when it is not JSON)]
      *
-     * @throws Exception When the gateway cannot be reached.
+     * @throws Exception when the gateway cannot be reached
      */
     private function exchange($method, $path, $body = null, array $headers = [])
     {

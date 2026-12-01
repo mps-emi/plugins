@@ -1,0 +1,13 @@
+services:
+  logger.channel.commerce_mps:
+    parent: logger.channel_base
+    arguments: ['commerce_mps']
+
+  commerce_mps.settlement:
+    class: Drupal\commerce_mps\Settlement
+    arguments: ['@entity_type.manager', '@module_handler', '@datetime.time']
+
+  commerce_mps.filter_gateways:
+    class: Drupal\commerce_mps\EventSubscriber\FilterGateways
+    tags:
+      - { name: event_subscriber }

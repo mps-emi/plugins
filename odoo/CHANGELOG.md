@@ -2,6 +2,13 @@
 
 `build.sh` refuses to build a version without an entry here.
 
+## 20.0.2.0.2
+
+- The provider and its payment method are called **Powered by MPS**, the same in every language: at checkout
+  and in Website › Configuration › Payment Providers (was *MPS*). Both records are installed once, so the
+  upgrade (`migrations/20.0.2.0.2/post-migrate.py`) renames them, language by language, only where the name is
+  still *MPS*; a name you gave them yourself is kept.
+
 ## 20.0.2.0.1
 
 - The provider form, its help text and the message that refuses an empty API key name the MPS platform's

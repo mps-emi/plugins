@@ -2,7 +2,7 @@
   "name": "mobilepaymentsolutions/module-payments",
   "description": "Take payments in your Magento shop on the MPS-hosted checkout page.",
   "type": "magento2-module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "OSL-3.0",
   "authors": [{ "name": "Mobile Payment Solutions", "homepage": "https://www.mps-emi.com" }],
   "replace": { "mps/module-payments": "*" },

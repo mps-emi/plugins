@@ -229,6 +229,12 @@ Configuration::$values = [
     'MPS_PAYMENTS_WEBHOOK_SECRET' => 'whsec_x',
     'MPS_PAYMENTSXTOKEN_OTHER' => 'not ours',
 ];
+// The name: "Powered by MPS" at checkout (the default title) and in the admin, on orders and in e-mails (displayName,
+// which validateOrder stores as the order's payment). The module class needs PrestaShop, so its source is read.
+$moduleSource = file_get_contents(__DIR__ . '/../mpspayments/mpspayments.php');
+check('name: the default title is Powered by MPS', false !== strpos($moduleSource, 'return $this->trans(\'Powered by MPS\', [], \'Modules.Mpspayments.Shop\');'));
+check('name: the payment method is listed and stored on orders as Powered by MPS', false !== strpos($moduleSource, '$this->displayName = $this->trans(\'Powered by MPS\', [], \'Modules.Mpspayments.Admin\');'));
+
 check('upgrade 1.0.0: succeeds', true === upgrade_module_1_0_0(null));
 check('upgrade 1.0.0: the client ID and secret are deleted', !isset(Configuration::$values['MPS_PAYMENTS_CLIENT_ID']) && !isset(Configuration::$values['MPS_PAYMENTS_CLIENT_SECRET']));
 check('upgrade 1.0.0: every cached token is deleted', [] === preg_grep('/^MPS_PAYMENTS_TOKEN_/', array_keys(Configuration::$values)));

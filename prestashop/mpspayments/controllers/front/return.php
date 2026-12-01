@@ -13,7 +13,7 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
+/*
  * The shopper is back from the hosted checkout. Which URL they came back on is a hint for what to show
  * them, never proof: the cart is settled from the payment as MPS reads it.
  */
@@ -24,7 +24,7 @@ if (!defined('_PS_VERSION_')) {
 class MpsPaymentsReturnModuleFrontController extends ModuleFrontController
 {
     /** How often the "confirming your payment" page looks again before it stops refreshing. */
-    const WAIT_ROUNDS = 6;
+    public const WAIT_ROUNDS = 6;
 
     /** @var MpsPayments */
     public $module;

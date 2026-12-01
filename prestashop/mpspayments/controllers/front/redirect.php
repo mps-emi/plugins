@@ -13,7 +13,7 @@
  * @copyright Since 2026 Mobile Payment Solutions
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-/**
+/*
  * The payment option posts here: open the MPS payment for the cart and send the shopper to the hosted
  * checkout. No order exists yet; it is made once MPS says the cart was paid.
  *

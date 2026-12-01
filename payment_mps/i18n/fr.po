@@ -80,8 +80,8 @@ msgstr ""
 #: model:ir.model.fields.selection,name:payment_mps.selection__payment_provider__code__mps
 #: model:payment.method,name:payment_mps.payment_method_mps
 #: model:payment.provider,name:payment_mps.payment_provider_mps
-msgid "MPS"
-msgstr "MPS"
+msgid "Powered by MPS"
+msgstr "Powered by MPS"
 
 #. module: payment_mps
 #: model:ir.model.fields,field_description:payment_mps.field_payment_provider__mps_has_api_key

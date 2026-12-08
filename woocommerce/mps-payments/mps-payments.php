@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:          Powered by MPS
+ * Plugin Name:          MPS Payments for WooCommerce
  * Plugin URI:           https://docs.mps-emi.com/woocommerce
  * Description:          Take payments in your WooCommerce shop on the MPS-hosted checkout page.
- * Version:              1.0.1
+ * Version:              1.0.3
  * Requires at least:    6.4
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -13,17 +13,17 @@
  * Developer URI:        https://www.mps-emi.com
  * License:              GPL-2.0-or-later
  * License URI:          https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:          mps-payments
+ * Text Domain:          mps-payments-for-woocommerce
  * Domain Path:          /languages
  * WC requires at least: 8.3
- * WC tested up to:      11.2
+ * WC tested up to:      11.3
  *
  * @package MpsPayments
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MPS_PAYMENTS_VERSION', '1.0.1' );
+define( 'MPS_PAYMENTS_VERSION', '1.0.3' );
 define( 'MPS_PAYMENTS_FILE', __FILE__ );
 define( 'MPS_PAYMENTS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MPS_PAYMENTS_URL', plugin_dir_url( __FILE__ ) );
@@ -55,11 +55,20 @@ add_action(
 	}
 );
 
+// mps-translations-start: build.sh cuts from here.
+// The zip from mps-emi/plugins carries its own translations. build.sh leaves this block out of the WordPress.org
+// copy, whose translations translate.wordpress.org delivers and WordPress loads by itself.
+add_action(
+	'init',
+	static function () {
+		load_plugin_textdomain( 'mps-payments-for-woocommerce', false, dirname( plugin_basename( MPS_PAYMENTS_FILE ) ) . '/languages' );
+	}
+);
+// mps-translations-end: to here.
+
 add_action(
 	'plugins_loaded',
 	static function () {
-		load_plugin_textdomain( 'mps-payments', false, dirname( plugin_basename( MPS_PAYMENTS_FILE ) ) . '/languages' );
-
 		if ( ! class_exists( 'WC_Payment_Gateway' ) ) {
 			return;
 		}
@@ -70,7 +79,6 @@ add_action(
 
 		// An update replaces the files without activating anything, so the upgrade runs here; once done it only reads the settings.
 		Mps_Payments_Gateway::forget_client_credentials();
-		Mps_Payments_Gateway::rename_default_title();
 
 		// A shop that connected with a client ID and secret has no API key now: say so on every admin screen until one is pasted.
 		add_action(
@@ -81,7 +89,7 @@ add_action(
 					return;
 				}
 				$url = admin_url( 'admin.php?page=wc-settings&tab=checkout&section=' . Mps_Payments_Gateway::ID );
-				echo '<div class="notice notice-error"><p>' . esc_html( $message ) . ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'mps-payments' ) . '</a></p></div>';
+				echo '<div class="notice notice-error"><p>' . esc_html( $message ) . ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'mps-payments-for-woocommerce' ) . '</a></p></div>';
 			}
 		);
 
@@ -113,7 +121,7 @@ add_action(
 			'plugin_action_links_' . plugin_basename( MPS_PAYMENTS_FILE ),
 			static function ( $links ) {
 				$url = admin_url( 'admin.php?page=wc-settings&tab=checkout&section=' . Mps_Payments_Gateway::ID );
-				array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'mps-payments' ) . '</a>' );
+				array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'mps-payments-for-woocommerce' ) . '</a>' );
 				return $links;
 			}
 		);

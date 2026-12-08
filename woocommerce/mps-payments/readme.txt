@@ -1,10 +1,10 @@
-=== Powered by MPS ===
+=== MPS Payments for WooCommerce ===
 Contributors: mobilepaymentsolutions
 Tags: payments, woocommerce, card, belgium, mps
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,8 +45,8 @@ required. The plugin authenticates API requests with the merchant's MPS API key.
 
 == Installation ==
 
-1. Plugins › Add New › Upload Plugin, choose the zip, then Activate.
-2. WooCommerce › Settings › Payments › Powered by MPS.
+1. Plugins › Add New, search for MPS Payments for WooCommerce, click Install Now, then Activate.
+2. WooCommerce › Settings › Payments › MPS Payments.
 3. Paste the API key and the webhook signing secret from the MPS platform (Online › Get started), tick
    Enable, Save.
 
@@ -64,7 +64,7 @@ will live. Replace it with your live key when you are ready.
 
 = How do I refund? =
 
-Open the order, click Refund, enter the amount and click Refund via Powered by MPS. MPS holds every
+Open the order, click Refund, enter the amount and click Refund via MPS Payments. MPS holds every
 refund for 4 hours, during which you can cancel it in MPS, then sends it. The order note names the
 MPS refund and says when it is sent. Your API key needs the payments:refund scope: a test key always
 has it, a live key only when MPS granted it to that key.
@@ -84,13 +84,23 @@ paste it again when you switch keys.
 
 == Screenshots ==
 
-1. Set up Powered by MPS in WooCommerce with your MPS API key.
-2. Choose Powered by MPS in the WooCommerce block checkout.
+1. Set up MPS Payments in WooCommerce with your MPS API key.
+2. Choose Pay with MPS in the WooCommerce block checkout.
 3. The WooCommerce order confirmation after a successful payment.
 4. The paid order in WooCommerce with its MPS payment reference.
 
 == Changelog ==
 
+= 1.0.3 =
+* Tested with WooCommerce 11.3 and WordPress 7.1.5.
+* The installation steps install the plugin from the WordPress.org plugin directory.
+
+= 1.0.2 =
+* The plugin is called "MPS Payments for WooCommerce". At checkout the payment method is now called
+  "Pay with MPS" by default; WooCommerce › Settings › Payments lists it as MPS Payments. A title you
+  stored yourself, including "Powered by MPS", is kept: an update no longer changes it.
+* Payment notifications: the fields read from a notification are sanitized after its signature is checked.
+* Translations are loaded on init, and only by the zip from mps-emi/plugins, which carries them.
 
 = 1.0.1 =
 * The payment method is called "Powered by MPS": at checkout, in WooCommerce › Settings › Payments and

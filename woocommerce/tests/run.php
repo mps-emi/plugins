@@ -62,6 +62,15 @@ function __( $text, $domain = 'default' ) {
 	return $text;
 }
 
+// As WordPress does for what matters here: tags stripped, line breaks and surrounding whitespace removed.
+function sanitize_text_field( $text ) {
+	return trim( preg_replace( '/[\r\n\t ]+/', ' ', wp_strip_all_tags( (string) $text ) ) );
+}
+
+function wp_strip_all_tags( $text ) {
+	return strip_tags( preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', $text ) );
+}
+
 function add_action( $hook, $callback, $priority = 10, $args = 1 ) {}
 
 $actions = array();
@@ -442,21 +451,11 @@ $wp_options = array();
 Mps_Payments_Gateway::forget_client_credentials();
 check( 'upgrade: a shop that never saved the settings gets none', ! isset( $wp_options['woocommerce_mps_payments_settings'] ) );
 
-// The upgrade to 1.0.1: the old default title becomes "Powered by MPS"; a title the merchant chose is kept.
-$wp_options = array( 'woocommerce_mps_payments_settings' => array( 'enabled' => 'yes', 'title' => 'MPS', 'api_key' => $api_key ) );
-Mps_Payments_Gateway::rename_default_title();
-check( 'upgrade: the old default title MPS becomes Powered by MPS, the rest kept', array( 'enabled' => 'yes', 'title' => 'Powered by MPS', 'api_key' => $api_key ) === $wp_options['woocommerce_mps_payments_settings'] );
-$wp_options = array( 'woocommerce_mps_payments_settings' => array( 'title' => 'Pay by card' ) );
-Mps_Payments_Gateway::rename_default_title();
-check( 'upgrade: a title the merchant chose is kept', 'Pay by card' === $wp_options['woocommerce_mps_payments_settings']['title'] );
-$wp_options = array( 'woocommerce_mps_payments_settings' => array( 'enabled' => 'no' ) );
-Mps_Payments_Gateway::rename_default_title();
-check( 'upgrade: settings without a title are left alone (the default applies)', array( 'enabled' => 'no' ) === $wp_options['woocommerce_mps_payments_settings'] );
-$wp_options = array();
-Mps_Payments_Gateway::rename_default_title();
-check( 'upgrade: a shop that never saved the settings gets none', ! isset( $wp_options['woocommerce_mps_payments_settings'] ) );
-check( 'the default title is Powered by MPS', 'Powered by MPS' === ( new Mps_Payments_Gateway() )->form_fields['title']['default'] );
-check( 'the name in the payment methods list is Powered by MPS', 'Powered by MPS' === ( new Mps_Payments_Gateway() )->method_title );
+// WordPress.org (Guideline 10): the checkout names the payment method, it does not credit MPS, and no upgrade
+// rewrites a title the merchant has stored.
+check( 'the default title is Pay with MPS', 'Pay with MPS' === ( new Mps_Payments_Gateway() )->form_fields['title']['default'] );
+check( 'the name in the payment methods list is MPS Payments', 'MPS Payments' === ( new Mps_Payments_Gateway() )->method_title );
+check( 'no upgrade rewrites the stored title', ! method_exists( 'Mps_Payments_Gateway', 'rename_default_title' ) );
 
 // Creating a payment: one Idempotency-Key per checkout attempt, kept on the order before MPS is called.
 $requests = array();
@@ -730,6 +729,14 @@ list( $order, $wc_refund ) = mps_refunded_order();
 $gateway->handle_event( mps_refund_event( 'canceled', 'r-unknown' ) );
 $gateway->handle_event( mps_refund_event( 'refunded', 'r-unknown' ) );
 check( 'refund event: an unknown refund changes nothing', 0 === count( $order->notes ) && ! $wc_refund->deleted && 0 === count( $actions ) );
+
+// The decoded fields are sanitized after the signature check: tags and line breaks never reach the lookup or the log.
+list( $order, $wc_refund ) = mps_refunded_order();
+$event = mps_refund_event( 'canceled', "<b>r-1</b>\n" );
+$event['paymentReference'] = " p-paid\n<script>x</script>";
+$event['eventType']        = "refund.<i>canceled</i>";
+$gateway->handle_event( $event );
+check( 'refund event: tags and line breaks are stripped from the decoded fields', true === $wc_refund->deleted && false !== strpos( $order->notes[0], 'MPS refund r-1 of EUR 5.00 was canceled' ) );
 
 list( $order ) = mps_refunded_order();
 $requests = array();

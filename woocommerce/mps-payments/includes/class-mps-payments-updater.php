@@ -124,7 +124,7 @@ final class Mps_Payments_Updater {
 		}
 
 		return (object) array(
-			'name'          => 'Powered by MPS',
+			'name'          => 'MPS Payments for WooCommerce',
 			'slug'          => dirname( $this->basename ),
 			'version'       => $info['version'],
 			'author'        => 'Mobile Payment Solutions',

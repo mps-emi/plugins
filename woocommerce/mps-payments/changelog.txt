@@ -1,4 +1,13 @@
-*** Powered by MPS Changelog ***
+*** MPS Payments for WooCommerce Changelog ***
+
+2026-12-04 - version 1.0.3
+* Tested with WooCommerce 11.3 and WordPress 7.1.5.
+* The installation steps install the plugin from the WordPress.org plugin directory.
+
+2026-11-30 - version 1.0.2
+* The plugin is called "MPS Payments for WooCommerce". At checkout the payment method is now called "Pay with MPS" by default; WooCommerce › Settings › Payments lists it as MPS Payments. A title you stored yourself, including "Powered by MPS", is kept: an update no longer changes it.
+* Payment notifications: the fields read from a notification are sanitized after its signature is checked.
+* Translations are loaded on init, and only by the zip from mps-emi/plugins, which carries them.
 
 2026-11-25 - version 1.0.1
 * The payment method is called "Powered by MPS": at checkout, in WooCommerce › Settings › Payments and on the refund button. A shop that kept the old default title "MPS" gets the new name on update; a title you chose yourself is kept.

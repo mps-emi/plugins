@@ -1,4 +1,4 @@
-# Powered by MPS
+# MPS Payments for WooCommerce
 
 A WooCommerce payment method that sends the shopper to the MPS-hosted checkout,
 settles the order from the payment as the gateway reports it, and refunds it from WooCommerce's refund button. Merchant-facing install steps are on the
@@ -13,7 +13,7 @@ docs site (`src/Mps.Payments.Docs/content/docs/woocommerce.mdx`) and in `mps-pay
 | `mps-payments/includes/class-mps-payments-blocks.php`, `assets/js/blocks.js` | The block checkout registration. |
 | `mps-payments/includes/class-mps-payments-updater.php` | Offers new versions from `info.json`, for copies installed from the zip. Loaded only when `MPS_PAYMENTS_UPDATE_URL` is set; left out of the Marketplace zip. |
 | `mps-payments/changelog.txt` | The changelog in WooCommerce Marketplace format; keep it in step with the readme.txt changelog. |
-| `mps-payments/languages/` | `mps-payments.pot` and the nl/fr `.po` files; `.mo` files are compiled by `build.sh`. |
+| `mps-payments/languages/` | `mps-payments-for-woocommerce.pot` and the nl/fr `.po` files (text domain `mps-payments-for-woocommerce`, the WordPress.org slug); `.mo` files are compiled by `build.sh`. |
 | `tests/run.php` | The webhook signature, webhook verdict and callback-URL rules, the API key (the only credential; the not-configured message, the upgrade's clean-up of a client ID and secret), the create's idempotency key (sent, resent for the same attempt, new for a new one), refunds (the request built, the cents, the idempotency key, every outcome) and the refund webhooks, tested without WordPress: `php tests/run.php`, or `./build.sh`, which runs it in a php:cli container. |
 | `build.sh` | Tests, compiles translations, writes the zips and `info.json` to `dist/`. |
 | `dev/up.sh`, `dev/down.sh` | A throwaway shop on localhost:8088 with the plugin mounted from source, against a real gateway. |
@@ -46,7 +46,7 @@ docs site (`src/Mps.Payments.Docs/content/docs/woocommerce.mdx`) and in `mps-pay
 
 ## How a refund is made
 
-WooCommerce's **Refund via Powered by MPS** button calls `process_refund`, which sends
+WooCommerce's **Refund via MPS Payments** button calls `process_refund`, which sends
 `POST /api/payments/{paymentReference}/refunds` for the order's paid payment (WooCommerce's transaction id, or
 the current attempt for an order on hold after a partial approval; URL-encoded as one path segment), with
 `{ "amount": <cents>, "reason": "requested_by_customer" }` — the cents converted from the decimal string, never
@@ -130,7 +130,7 @@ GitHub; submit it in the Woo.com vendor dashboard.
 Before a Marketplace submission, rehearse what its automated tests (QIT) check, and write the listing files:
 
 ```bash
-./build.sh && ./dev/lint.sh && ./dev/matrix.sh   # an hour or so; one combination: ./dev/check.sh 7.1.3 11.2.1 8.5
+./build.sh && ./dev/lint.sh && ./dev/matrix.sh   # an hour or so; one combination: ./dev/check.sh 7.1.5 11.3.1 8.5
 ./marketplace/build.sh                           # dist/marketplace/icon.png; the gallery comes from dev/matrix.sh
 ```
 
@@ -145,12 +145,32 @@ template and fill in nl and fr:
 
 ```bash
 podman run --rm -v "$PWD/mps-payments:/plugin" -w /plugin docker.io/library/wordpress:cli-php8.3 \
-  wp i18n make-pot . languages/mps-payments.pot --domain=mps-payments
+  wp i18n make-pot . languages/mps-payments-for-woocommerce.pot --domain=mps-payments-for-woocommerce --exclude=languages
 ```
 
 ## WordPress.org
 
-Use `dist/mps-payments-marketplace-<version>.zip` for the initial directory review. After approval,
+The directory slug is `mps-payments-for-woocommerce`, and so is the text domain. Upload
+`dist/mps-payments-for-woocommerce-<version>.zip`: the Marketplace copy in a folder named after the slug,
+without `languages/` and without the `load_plugin_textdomain` block (translate.wordpress.org delivers the
+translations and WordPress loads them). Before every upload, run Plugin Check, WordPress.org's own review
+tool, on exactly that zip:
+
+```bash
+./build.sh && WPORG=1 ./dev/check.sh 7.1.5 11.3.1 8.5   # Plugin Check must report no errors and no warnings
+```
+
+The page's images are in `wporg-assets/`: the screenshots come from
+`WPORG=1 SHOTS=<dir> ./dev/check.sh …` (files 1–4 become `screenshot-1.png` … `screenshot-4.png`, in the
+order the readme's Screenshots section describes them), the banners from `wporg-assets/banner.html`
+(`cd dev/browser && node wporg-banner.mjs`).
+
+Approved 2026-12-01 as `mps-payments-for-woocommerce`; SVN https://plugins.svn.wordpress.org/mps-payments-for-woocommerce,
+username `mobilepaymentsolutions`, with the SVN password from the WordPress.org profile (Account & Security).
+
+Review notes (2026-11-30, first review): the checkout title is the payment method's name, "Pay with MPS",
+never a "Powered by" credit (Guideline 10); no upgrade rewrites a title the merchant stored; webhook
+fields are sanitized after the signature check. After approval,
 check out the SVN repository WordPress.org provides. Put the unpacked plugin files, including
 `readme.txt`, directly in `trunk/` and copy the contents of `wporg-assets/` into the top-level
 `assets/` directory. For each release, update `trunk/` from the build, make sure the readme's
@@ -159,7 +179,7 @@ to SVN. [WordPress.org SVN guide](https://developer.wordpress.org/plugins/wordpr
 
 ## Configuration Settings
 
-Merchant settings live in WooCommerce › Settings › Payments › Powered by MPS (option
+Merchant settings live in WooCommerce › Settings › Payments › MPS Payments (option
 `woocommerce_mps_payments_settings`).
 
 | Setting | Source | Type | Required | Default | Description | Example |
@@ -168,7 +188,7 @@ Merchant settings live in WooCommerce › Settings › Payments › Powered by M
 | `webhook_secret` | plugin settings | string | No | empty | Webhook signing secret, shown with every key (test and live) in the MPS platform under Online › Get started; a new key has a new one. When set, a notification with a matching `X-Mps-Signature` is acted on and any other is refused with 401 — payments are re-read, refund outcomes note the payout or undo a failed or canceled refund. When empty, notifications are ignored (200, nothing read), orders settle by the return and the scheduled checks only, and a refund's outcome is not reflected in WooCommerce. | `whsec_…` |
 | `gateway_url` | plugin settings | string | No | `https://gateway.mps-emi.com` | Gateway the plugin calls for payments and refunds. | `https://gateway.mps-emi.dev` |
 | `debug` | plugin settings | bool | No | `no` | Log every call under source `mps-payments`: outgoing (method, path, status, duration, payment reference and state; for a create the amount, reference and idempotency key; for a refund the refund id, status, amount and idempotency key) and incoming (returns, webhooks). Never the API key, secrets, `checkoutUrl` or the return URLs. | `yes` |
-| `title`, `description` | plugin settings | string | No | translated defaults | What the shopper sees at checkout. | `Powered by MPS` (the default title; an upgrade to 1.0.1 replaces a stored `MPS`) |
+| `title`, `description` | plugin settings | string | No | translated defaults | What the shopper sees at checkout. | `Pay with MPS` (the default title since 1.0.2; a stored title, such as `Powered by MPS` from 1.0.1, is kept) |
 | `MPS_PAYMENTS_GATEWAY_URL` | PHP constant in `wp-config.php` | string | No | unset | Overrides `gateway_url`, for development against a local or staging gateway. | `https://host.containers.internal:7280` |
 | `MPS_PAYMENTS_UPDATE_URL` | stamped by `build.sh` from env var `PLUGIN_BASE_URL` | string | No | empty (no update checks) | Folder holding `info.json` and the zips. The updater is loaded only when this is set. Empty in a source checkout and in the Marketplace zip. | `https://<cdn-host>/woocommerce` |
 | `PLUGIN_BASE_URL` | env var for `build.sh` | string | No | empty | Public HTTPS folder the build is published to; becomes `MPS_PAYMENTS_UPDATE_URL` and the `download_url` in `info.json`. Never stamped into the Marketplace zip. | `https://<cdn-host>/woocommerce` |

@@ -7,6 +7,9 @@
 #   mps-payments-marketplace-<version>.zip
 #                                the WooCommerce Marketplace upload: no updater and no update URL,
 #                                because Woo.com delivers the updates there
+#   mps-payments-for-woocommerce-<version>.zip
+#                                the WordPress.org upload: the Marketplace copy in a folder named after the
+#                                directory slug, without translations (translate.wordpress.org delivers them)
 #
 # PLUGIN_BASE_URL is the public folder these three are uploaded to. It is stamped into the plugin so an
 # installed copy knows where to look for updates; without it the zip still works but never updates.
@@ -20,6 +23,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 dist="$here/dist"
 stage="$dist/stage/mps-payments"
 market="$dist/stage-marketplace/mps-payments"
+wporg="$dist/stage-wporg/mps-payments-for-woocommerce"
 
 cli="${CONTAINER_CLI:-$(command -v docker >/dev/null 2>&1 && echo docker || echo podman)}"
 base_url="${PLUGIN_BASE_URL:-}"
@@ -42,7 +46,7 @@ echo "== tests"
 
 echo "== stage $version"
 # Only what this build writes: dist/lint and dist/marketplace (the listing files) are kept.
-rm -rf "$dist/stage" "$dist/stage-marketplace" "$dist"/mps-payments*.zip "$dist/info.json"
+rm -rf "$dist/stage" "$dist/stage-marketplace" "$dist/stage-wporg" "$dist"/mps-payments*.zip "$dist/info.json"
 mkdir -p "$stage"
 cp -R "$here/mps-payments/." "$stage/"
 find "$stage/languages" -name '*.mo' -delete
@@ -70,6 +74,16 @@ rm "$market/mps-payments.php.bak"
 grep -q "define( 'MPS_PAYMENTS_UPDATE_URL', '' );" "$market/mps-payments.php" || { echo "Could not empty the update URL for the Marketplace zip" >&2; exit 1; }
 (cd "$dist/stage-marketplace" && zip -qr "$dist/mps-payments-marketplace-$version.zip" mps-payments)
 
+# The WordPress.org copy: the Marketplace copy without languages/ (and so without its Domain Path and the
+# load_plugin_textdomain block), in the folder the directory slug names. WordPress loads the translations translate.wordpress.org delivers by itself.
+mkdir -p "$wporg"
+cp -R "$market/." "$wporg/"
+rm -rf "$wporg/languages"
+sed -i.bak -e '/^ \* Domain Path:/d' -e '/mps-translations-start/,/mps-translations-end/d' "$wporg/mps-payments.php"
+rm "$wporg/mps-payments.php.bak"
+! grep -q 'Domain Path:\|load_plugin_textdomain' "$wporg/mps-payments.php" || { echo "Could not drop the translations loading for the WordPress.org zip" >&2; exit 1; }
+(cd "$dist/stage-wporg" && zip -qr "$dist/mps-payments-for-woocommerce-$version.zip" mps-payments-for-woocommerce)
+
 # This version's changelog entry from readme.txt, as the HTML list the update dialog shows.
 changelog="$(awk -v v="= $version =" '
   $0 == v { on = 1; next }
@@ -95,6 +109,6 @@ cat > "$dist/info.json" <<JSON
 }
 JSON
 
-rm -rf "$dist/stage" "$dist/stage-marketplace"
+rm -rf "$dist/stage" "$dist/stage-marketplace" "$dist/stage-wporg"
 echo "== done"
 ls -l "$dist"/mps-payments*.zip "$dist/info.json"

@@ -24,9 +24,6 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 	/** The option WooCommerce keeps this payment method's settings in. */
 	const SETTINGS_OPTION = 'woocommerce_mps_payments_settings';
 
-	/** The default title before 1.0.1, which the upgrade replaces when the merchant left it as it was. */
-	const OLD_DEFAULT_TITLE = 'MPS';
-
 	/** Settings of versions before 1.0.0, which connected with a client ID and secret: removed on upgrade. */
 	const REMOVED_SETTINGS = array( 'client_id', 'client_secret' );
 
@@ -71,8 +68,8 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 	public function __construct() {
 		$this->id                 = self::ID;
 		$this->has_fields         = false;
-		$this->method_title       = __( 'Powered by MPS', 'mps-payments' );
-		$this->method_description = __( 'Payments on the checkout page MPS hosts. Card details never reach your shop.', 'mps-payments' );
+		$this->method_title       = __( 'MPS Payments', 'mps-payments-for-woocommerce' );
+		$this->method_description = __( 'Payments on the checkout page MPS hosts. Card details never reach your shop.', 'mps-payments-for-woocommerce' );
 		$this->supports           = array( 'products', 'refunds' );
 
 		$this->init_form_fields();
@@ -97,50 +94,50 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 	public function init_form_fields() {
 		$this->form_fields = array(
 			'enabled'        => array(
-				'title'   => __( 'Enable', 'mps-payments' ),
+				'title'   => __( 'Enable', 'mps-payments-for-woocommerce' ),
 				'type'    => 'checkbox',
-				'label'   => __( 'Offer Powered by MPS at checkout', 'mps-payments' ),
+				'label'   => __( 'Offer MPS at checkout', 'mps-payments-for-woocommerce' ),
 				'default' => 'no',
 			),
 			'title'          => array(
-				'title'       => __( 'Title', 'mps-payments' ),
+				'title'       => __( 'Title', 'mps-payments-for-woocommerce' ),
 				'type'        => 'text',
-				'description' => __( 'The name of this payment method at checkout.', 'mps-payments' ),
-				'default'     => __( 'Powered by MPS', 'mps-payments' ),
+				'description' => __( 'The name of this payment method at checkout.', 'mps-payments-for-woocommerce' ),
+				'default'     => __( 'Pay with MPS', 'mps-payments-for-woocommerce' ),
 				'desc_tip'    => true,
 			),
 			'description'    => array(
-				'title'       => __( 'Description', 'mps-payments' ),
+				'title'       => __( 'Description', 'mps-payments-for-woocommerce' ),
 				'type'        => 'textarea',
-				'description' => __( 'Shown under the title at checkout.', 'mps-payments' ),
-				'default'     => __( 'Pay by card or with your banking app on the secure MPS payment page.', 'mps-payments' ),
+				'description' => __( 'Shown under the title at checkout.', 'mps-payments-for-woocommerce' ),
+				'default'     => __( 'Pay by card or with your banking app on the secure MPS payment page.', 'mps-payments-for-woocommerce' ),
 				'desc_tip'    => true,
 			),
 			'credentials'    => array(
-				'title'       => __( 'Connection', 'mps-payments' ),
+				'title'       => __( 'Connection', 'mps-payments-for-woocommerce' ),
 				'type'        => 'title',
-				'description' => __( 'Paste the API key and the webhook signing secret from the MPS platform (Online › Get started). A test key, which starts with mps_test_, accepts only the MPS test cards: no card is charged and nothing is paid out.', 'mps-payments' )
-					. '</p><p>' . __( 'This payment method sends the order amount, order number and your shop\'s return addresses to MPS (Mobile Payment Solutions) to open each payment.', 'mps-payments' ),
+				'description' => __( 'Paste the API key and the webhook signing secret from the MPS platform (Online › Get started). A test key, which starts with mps_test_, accepts only the MPS test cards: no card is charged and nothing is paid out.', 'mps-payments-for-woocommerce' )
+					. '</p><p>' . __( 'This payment method sends the order amount, order number and your shop\'s return addresses to MPS (Mobile Payment Solutions) to open each payment.', 'mps-payments-for-woocommerce' ),
 			),
 			'api_key'        => array(
-				'title' => __( 'API key', 'mps-payments' ),
+				'title' => __( 'API key', 'mps-payments-for-woocommerce' ),
 				'type'  => 'password',
 			),
 			'webhook_secret' => array(
-				'title'       => __( 'Webhook signing secret', 'mps-payments' ),
+				'title'       => __( 'Webhook signing secret', 'mps-payments-for-woocommerce' ),
 				'type'        => 'password',
-				'description' => __( 'Shown with your key in the MPS platform. Payment notifications are only acted on when their signature matches; without a secret they are ignored and orders are settled by the plugin\'s own checks.', 'mps-payments' ),
+				'description' => __( 'Shown with your key in the MPS platform. Payment notifications are only acted on when their signature matches; without a secret they are ignored and orders are settled by the plugin\'s own checks.', 'mps-payments-for-woocommerce' ),
 				'desc_tip'    => true,
 			),
 			'advanced'       => array(
-				'title' => __( 'Advanced', 'mps-payments' ),
+				'title' => __( 'Advanced', 'mps-payments-for-woocommerce' ),
 				'type'  => 'title',
 			),
 			'gateway_url'    => array(
-				'title'       => __( 'Gateway URL', 'mps-payments' ),
+				'title'       => __( 'Gateway URL', 'mps-payments-for-woocommerce' ),
 				'type'        => 'text',
 				'default'     => self::DEFAULT_GATEWAY_URL,
-				'description' => __( 'Leave as is unless MPS asks you to change it.', 'mps-payments' ),
+				'description' => __( 'Leave as is unless MPS asks you to change it.', 'mps-payments-for-woocommerce' ),
 				'desc_tip'    => true,
 			),
 		);
@@ -148,19 +145,19 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 		// wp-config.php wins over the setting; show what is actually called rather than a value that is ignored.
 		if ( defined( 'MPS_PAYMENTS_GATEWAY_URL' ) ) {
 			$this->form_fields['gateway_url'] = array(
-				'title'             => __( 'Gateway URL', 'mps-payments' ),
+				'title'             => __( 'Gateway URL', 'mps-payments-for-woocommerce' ),
 				'type'              => 'text',
 				'default'           => MPS_PAYMENTS_GATEWAY_URL,
-				'description'       => __( 'Set by MPS_PAYMENTS_GATEWAY_URL in wp-config.php.', 'mps-payments' ),
+				'description'       => __( 'Set by MPS_PAYMENTS_GATEWAY_URL in wp-config.php.', 'mps-payments-for-woocommerce' ),
 				'custom_attributes' => array( 'readonly' => 'readonly' ),
 			);
 		}
 
 		$this->form_fields += array(
 			'debug' => array(
-				'title'   => __( 'Debug log', 'mps-payments' ),
+				'title'   => __( 'Debug log', 'mps-payments-for-woocommerce' ),
 				'type'    => 'checkbox',
-				'label'   => __( 'Log every call to MPS in WooCommerce › Status › Logs (never secrets or payment links)', 'mps-payments' ),
+				'label'   => __( 'Log every call to MPS in WooCommerce › Status › Logs (never secrets or payment links)', 'mps-payments-for-woocommerce' ),
 				'default' => 'no',
 			),
 		);
@@ -206,7 +203,7 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 			return '';
 		}
 
-		return __( 'MPS Payments is enabled but not offered at checkout: it has no API key. A client ID and secret no longer connect to MPS. Paste the API key and the webhook signing secret from the MPS platform (Online › Get started) under WooCommerce › Settings › Payments › Powered by MPS.', 'mps-payments' );
+		return __( 'MPS Payments is enabled but not offered at checkout: it has no API key. A client ID and secret no longer connect to MPS. Paste the API key and the webhook signing secret from the MPS platform (Online › Get started) under WooCommerce › Settings › Payments › MPS Payments.', 'mps-payments-for-woocommerce' );
 	}
 
 	/**
@@ -228,20 +225,6 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 	}
 
 	/**
-	 * The upgrade to 1.0.1: the payment method is called "Powered by MPS". A title still equal to the old default
-	 * is replaced; a title the merchant chose is kept. Runs on every load and does nothing once it is done.
-	 */
-	public static function rename_default_title() {
-		$settings = get_option( self::SETTINGS_OPTION );
-		if ( ! is_array( $settings ) || ! isset( $settings['title'] ) || self::OLD_DEFAULT_TITLE !== $settings['title'] ) {
-			return;
-		}
-
-		$settings['title'] = 'Powered by MPS';
-		update_option( self::SETTINGS_OPTION, $settings );
-	}
-
-	/**
 	 * Saves the settings, then proves the API key with a real call to MPS, so a wrong key is found
 	 * now rather than by the first shopper.
 	 */
@@ -256,13 +239,13 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 			$this->api()->verify_credentials();
 			WC_Admin_Settings::add_message(
 				$this->is_test_key()
-					? __( 'Connected to MPS with a test key. It accepts only the MPS test cards; no card is charged.', 'mps-payments' )
-					: __( 'Connected to MPS.', 'mps-payments' )
+					? __( 'Connected to MPS with a test key. It accepts only the MPS test cards; no card is charged.', 'mps-payments-for-woocommerce' )
+					: __( 'Connected to MPS.', 'mps-payments-for-woocommerce' )
 			);
 		} catch ( Exception $e ) {
 			WC_Admin_Settings::add_error(
 				/* translators: %s: the reason the connection failed */
-				sprintf( __( 'MPS did not accept these credentials: %s', 'mps-payments' ), $e->getMessage() )
+				sprintf( __( 'MPS did not accept these credentials: %s', 'mps-payments-for-woocommerce' ), $e->getMessage() )
 			);
 		}
 
@@ -305,13 +288,13 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 				$order->delete_meta_data( self::META_PAYMENT_KEY );
 				$order->save();
 			}
-			$order->add_order_note( __( 'MPS could not open a payment. Enable the debug log for details.', 'mps-payments' ) );
-			wc_add_notice( __( 'The payment could not be started. Please try again or choose another payment method.', 'mps-payments' ), 'error' );
+			$order->add_order_note( __( 'MPS could not open a payment. Enable the debug log for details.', 'mps-payments-for-woocommerce' ) );
+			wc_add_notice( __( 'The payment could not be started. Please try again or choose another payment method.', 'mps-payments-for-woocommerce' ), 'error' );
 			return array( 'result' => 'failure' );
 		}
 
 		if ( empty( $payment['paymentReference'] ) || empty( $payment['checkoutUrl'] ) ) {
-			wc_add_notice( __( 'The payment could not be started. Please try again or choose another payment method.', 'mps-payments' ), 'error' );
+			wc_add_notice( __( 'The payment could not be started. Please try again or choose another payment method.', 'mps-payments-for-woocommerce' ), 'error' );
 			return array( 'result' => 'failure' );
 		}
 
@@ -322,7 +305,7 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 		$order->delete_meta_data( self::META_PAYMENT_KEY );
 		$order->add_order_note(
 			/* translators: %s: the MPS payment reference */
-			sprintf( __( 'MPS payment %s opened; shopper sent to the MPS checkout.', 'mps-payments' ), $reference )
+			sprintf( __( 'MPS payment %s opened; shopper sent to the MPS checkout.', 'mps-payments-for-woocommerce' ), $reference )
 		);
 		$order->save();
 
@@ -377,7 +360,7 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 		self::$refund_in_progress = null;
 
 		if ( '' === $reference ) {
-			return new WP_Error( 'mps_payments_refund', __( 'This order has no MPS payment to refund.', 'mps-payments' ) );
+			return new WP_Error( 'mps_payments_refund', __( 'This order has no MPS payment to refund.', 'mps-payments-for-woocommerce' ) );
 		}
 
 		$cents = null === $amount ? null : self::to_cents( $amount );
@@ -397,7 +380,7 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 			return new WP_Error(
 				'mps_payments_refund',
 				/* translators: 1: the MPS refund id, 2: why it failed, e.g. declined */
-				sprintf( __( 'MPS refused refund %1$s (%2$s). Nothing was refunded.', 'mps-payments' ), $refund_id, isset( $refund['failureReason'] ) ? (string) $refund['failureReason'] : $status )
+				sprintf( __( 'MPS refused refund %1$s (%2$s). Nothing was refunded.', 'mps-payments-for-woocommerce' ), $refund_id, isset( $refund['failureReason'] ) ? (string) $refund['failureReason'] : $status )
 			);
 		}
 
@@ -405,12 +388,12 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 
 		if ( 'refunded' === $status ) {
 			/* translators: 1: the MPS refund id, 2: the amount */
-			$order->add_order_note( sprintf( __( 'MPS refund %1$s: %2$s refunded.', 'mps-payments' ), $refund_id, $refunded ) );
+			$order->add_order_note( sprintf( __( 'MPS refund %1$s: %2$s refunded.', 'mps-payments-for-woocommerce' ), $refund_id, $refunded ) );
 		} elseif ( ! empty( $refund['cancelableUntil'] ) ) {
 			$order->add_order_note(
 				sprintf(
 					/* translators: 1: the MPS refund id, 2: the amount, 3: date and time it is sent */
-					__( 'MPS refund %1$s of %2$s is being processed. It is sent after %3$s and can be canceled in MPS until then.', 'mps-payments' ),
+					__( 'MPS refund %1$s of %2$s is being processed. It is sent after %3$s and can be canceled in MPS until then.', 'mps-payments-for-woocommerce' ),
 					$refund_id,
 					$refunded,
 					wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( (string) $refund['cancelableUntil'] ) )
@@ -419,7 +402,7 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 		} else {
 			// Pending, or a status this plugin does not know yet: the refund exists in MPS and may be paid out.
 			/* translators: 1: the MPS refund id, 2: the amount */
-			$order->add_order_note( sprintf( __( 'MPS refund %1$s of %2$s is being processed.', 'mps-payments' ), $refund_id, $refunded ) );
+			$order->add_order_note( sprintf( __( 'MPS refund %1$s of %2$s is being processed.', 'mps-payments-for-woocommerce' ), $refund_id, $refunded ) );
 		}
 
 		$order->save();
@@ -476,18 +459,18 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 			case 400:
 				$said = $e instanceof Mps_Payments_Api_Exception ? implode( ' ', $e->get_errors() ) : '';
 				/* translators: %s: what MPS said was wrong, e.g. the amount is more than is left */
-				return sprintf( __( 'MPS refused the refund: %s', 'mps-payments' ), '' !== $said ? $said : $e->getMessage() );
+				return sprintf( __( 'MPS refused the refund: %s', 'mps-payments-for-woocommerce' ), '' !== $said ? $said : $e->getMessage() );
 			case 401:
-				return __( 'MPS refused the API key. Check it under WooCommerce › Settings › Payments › Powered by MPS.', 'mps-payments' );
+				return __( 'MPS refused the API key. Check it under WooCommerce › Settings › Payments › MPS Payments.', 'mps-payments-for-woocommerce' );
 			case 403:
-				return __( 'This MPS key may not make refunds: it does not hold the payments:refund scope. A live key holds it only when MPS granted it to that key, so ask MPS to grant it. A test key always holds it.', 'mps-payments' );
+				return __( 'This MPS key may not make refunds: it does not hold the payments:refund scope. A live key holds it only when MPS granted it to that key, so ask MPS to grant it. A test key always holds it.', 'mps-payments-for-woocommerce' );
 			case 404:
-				return __( 'MPS does not know this order\'s payment for the configured key. A test key refunds only test payments, and a live key only live ones.', 'mps-payments' );
+				return __( 'MPS does not know this order\'s payment for the configured key. A test key refunds only test payments, and a live key only live ones.', 'mps-payments-for-woocommerce' );
 			case 409:
-				return __( 'MPS cannot refund this payment right now: it is not paid yet, or the same refund is still being processed. Please try again in a moment.', 'mps-payments' );
+				return __( 'MPS cannot refund this payment right now: it is not paid yet, or the same refund is still being processed. Please try again in a moment.', 'mps-payments-for-woocommerce' );
 		}
 
-		return __( 'MPS did not answer. The refund may have been made: check the payment in MPS before trying again. Trying again with the same amount does not refund twice.', 'mps-payments' );
+		return __( 'MPS did not answer. The refund may have been made: check the payment in MPS before trying again. Trying again with the same amount does not refund twice.', 'mps-payments-for-woocommerce' );
 	}
 
 	/**
@@ -516,7 +499,7 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 			exit;
 		}
 
-		wc_add_notice( __( 'Your payment was not completed. Please try again or choose another payment method.', 'mps-payments' ), 'error' );
+		wc_add_notice( __( 'Your payment was not completed. Please try again or choose another payment method.', 'mps-payments-for-woocommerce' ), 'error' );
 		wp_safe_redirect( wc_get_checkout_url() );
 		exit;
 	}
@@ -563,8 +546,9 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 	 * @param string $delivery_id X-Mps-Delivery-Id, for the log.
 	 */
 	public function handle_event( array $event, $delivery_id = '-' ) {
-		$type      = isset( $event['eventType'] ) ? (string) $event['eventType'] : '';
-		$reference = isset( $event['paymentReference'] ) ? (string) $event['paymentReference'] : '';
+		// The signature covered the raw body; what it decodes to is still sanitized before it is looked up or logged.
+		$type      = isset( $event['eventType'] ) ? sanitize_text_field( (string) $event['eventType'] ) : '';
+		$reference = isset( $event['paymentReference'] ) ? sanitize_text_field( (string) $event['paymentReference'] ) : '';
 		$order     = '' === $reference ? null : self::find_order( $reference );
 
 		$this->debug(
@@ -602,7 +586,7 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 	 * @param array    $event   The notification: refundId and amount (cents) are read.
 	 */
 	private function settle_refund( $order, $outcome, array $event ) {
-		$refund_id = isset( $event['refundId'] ) ? (string) $event['refundId'] : '';
+		$refund_id = isset( $event['refundId'] ) ? sanitize_text_field( (string) $event['refundId'] ) : '';
 		$wc_refund = '' === $refund_id ? null : self::find_refund( $order, $refund_id );
 
 		if ( ! $wc_refund || ! in_array( $outcome, array( 'refunded', 'failed', 'canceled' ), true ) ) {
@@ -619,7 +603,7 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 			$wc_refund->update_meta_data( self::META_REFUND_STATUS, 'refunded' );
 			$wc_refund->save();
 			/* translators: 1: the MPS refund id, 2: the amount */
-			$order->add_order_note( sprintf( __( 'MPS refund %1$s of %2$s was paid out.', 'mps-payments' ), $refund_id, $amount ) );
+			$order->add_order_note( sprintf( __( 'MPS refund %1$s of %2$s was paid out.', 'mps-payments-for-woocommerce' ), $refund_id, $amount ) );
 			$this->debug( sprintf( 'Refund %s of order %d paid out', $refund_id, $order->get_id() ) );
 			return;
 		}
@@ -642,9 +626,9 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 		$order->add_order_note(
 			'failed' === $outcome
 				/* translators: 1: the MPS refund id, 2: the amount, 3: the WooCommerce refund number */
-				? sprintf( __( 'MPS refund %1$s of %2$s was not paid out (failed); the WooCommerce refund #%3$d is removed and the amount can be refunded again.', 'mps-payments' ), $refund_id, $amount, $wc_refund_id )
+				? sprintf( __( 'MPS refund %1$s of %2$s was not paid out (failed); the WooCommerce refund #%3$d is removed and the amount can be refunded again.', 'mps-payments-for-woocommerce' ), $refund_id, $amount, $wc_refund_id )
 				/* translators: 1: the MPS refund id, 2: the amount, 3: the WooCommerce refund number */
-				: sprintf( __( 'MPS refund %1$s of %2$s was canceled; the WooCommerce refund #%3$d is removed and the amount can be refunded again.', 'mps-payments' ), $refund_id, $amount, $wc_refund_id )
+				: sprintf( __( 'MPS refund %1$s of %2$s was canceled; the WooCommerce refund #%3$d is removed and the amount can be refunded again.', 'mps-payments-for-woocommerce' ), $refund_id, $amount, $wc_refund_id )
 		);
 
 		// Deleting a refund does not undo the Refunded status a full refund set; this refund's undoing does.
@@ -734,7 +718,7 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 					$order->update_status(
 						'on-hold',
 						/* translators: 1: approved amount, 2: order total, 3: MPS payment reference */
-						sprintf( __( 'MPS approved %1$s of %2$s (payment %3$s). Check before shipping.', 'mps-payments' ), wc_price( $approved / 100 ), wc_price( $expected / 100 ), $reference )
+						sprintf( __( 'MPS approved %1$s of %2$s (payment %3$s). Check before shipping.', 'mps-payments-for-woocommerce' ), wc_price( $approved / 100 ), wc_price( $expected / 100 ), $reference )
 					);
 				}
 				$order->save();
@@ -743,17 +727,17 @@ class Mps_Payments_Gateway extends WC_Payment_Gateway {
 
 			$order->payment_complete( $reference );
 			/* translators: %s: the MPS payment reference */
-			$order->add_order_note( sprintf( __( 'MPS payment %s paid.', 'mps-payments' ), $reference ) );
+			$order->add_order_note( sprintf( __( 'MPS payment %s paid.', 'mps-payments-for-woocommerce' ), $reference ) );
 			return 'executed';
 		}
 
 		if ( ! $noted && $order->has_status( array( 'pending', 'failed' ) ) ) {
 			if ( 'failed' === $state ) {
 				/* translators: %s: the MPS payment reference */
-				$order->update_status( 'failed', sprintf( __( 'MPS payment %s failed.', 'mps-payments' ), $reference ) );
+				$order->update_status( 'failed', sprintf( __( 'MPS payment %s failed.', 'mps-payments-for-woocommerce' ), $reference ) );
 			} else {
 				/* translators: %s: the MPS payment reference */
-				$order->add_order_note( sprintf( __( 'The shopper left MPS payment %s without paying.', 'mps-payments' ), $reference ) );
+				$order->add_order_note( sprintf( __( 'The shopper left MPS payment %s without paying.', 'mps-payments-for-woocommerce' ), $reference ) );
 			}
 		}
 
